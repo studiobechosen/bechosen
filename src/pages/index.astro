@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
+import Timeline from '../components/Timeline.astro';
 import { services, projects } from '../data/site.js';
 const names = projects.map((p) => p.name);
 ---
@@ -13,13 +14,13 @@ const names = projects.map((p) => p.name);
         <p class="label" data-reveal>Creative studio for UK businesses</p>
         <h1 class="h1" data-split>Be the business people <span class="hl">choose.</span></h1>
         <p class="lead" style="margin-top:24px" data-reveal="0.5">Websites, content and apps that turn “just looking” into “let’s book”.</p>
-        <div class="btn-row" style="margin-top:30px" data-reveal="0.65">
+        <div class="btn-row inline" style="margin-top:28px" data-reveal="0.65">
           <a class="btn btn-teal" href="/contact">Start a project <span class="arr">↗</span></a>
-          <a class="btn btn-ghost" href="/work">See our work</a>
+          <a class="btn btn-ghost" href="/work">Our work</a>
         </div>
         <div class="hero__note" data-reveal="0.8">
-          <div class="avatars"><span style="background:var(--sun)">★</span><span style="background:var(--mint)">✓</span><span style="background:var(--coral);color:#fff">↗</span></div>
-          <span><b>100+ websites</b> built for UK businesses</span>
+          <div class="avatars">{[1,2,3,4,5].map((n) => <img src={`/team/m${n}.webp`} alt="" width="40" height="40" />)}</div>
+          <span><b>100+ websites</b> built by our<br/>5-person London team</span>
         </div>
       </div>
       <div class="hero__art">
@@ -33,51 +34,69 @@ const names = projects.map((p) => p.name);
 
   <!-- 2. THE PROBLEM (pinned words) -->
   <section class="section bg-lilac words" data-words>
-    <div class="wrap">
-      <p class="label">Sound familiar?</p>
-      <p class="words__text" data-words-text>Great business. Quiet phone. Customers pick whoever looks better online.</p>
-      <div class="words__row">
-        <img src="/img/spark-sad.webp" alt="" width="200" height="200" style="width:clamp(120px,18vw,200px)" data-words-after />
-        <p class="lead" data-words-after>It’s not your fault. It’s fixable.</p>
+    <div class="wrap words__grid">
+      <div>
+        <p class="label">Sound familiar?</p>
+        <p class="words__text" data-words-text>Great business. Quiet phone. Customers pick whoever looks better online.</p>
+        <p class="words__foot" data-words-after><i></i>It’s not your fault. It’s fixable.</p>
+      </div>
+      <div class="words__art">
+        <img src="/img/spark-sad.webp" alt="Spark looking at a quiet phone" width="330" height="330" />
+        <span class="words__bubble" data-words-after>Let’s fix it 👋</span>
       </div>
     </div>
   </section>
 
   <!-- 3. THE TURN (converge) -->
   <section class="section bg-teal converge" data-converge>
-    <div class="wrap">
+    <div class="wrap" style="width:100%">
       <div class="converge__stage">
-        <div class="converge__glow" data-converge-glow></div>
-        <img class="converge__item" src="/img/browser.webp" alt="" width="300" height="300" data-converge-item />
-        <img class="converge__item" src="/img/phone-reel.webp" alt="" width="300" height="300" data-converge-item />
-        <img class="converge__item" src="/img/dashboard.webp" alt="" width="300" height="300" data-converge-item />
-        <img class="converge__item" src="/img/pencil-star.webp" alt="" width="300" height="300" data-converge-item />
-        <div class="phone" data-converge-target style="width:170px">
-          <span class="phone__notch"></span>
-          <div class="phone__screen" style="background:var(--teal);display:grid;place-items:center">
-            <img src="/brand/burst-cream.png" alt="" width="80" height="80" style="width:80px" />
+        <span class="converge__ring" aria-hidden="true"></span>
+        <span class="converge__ring r2" aria-hidden="true"></span>
+        <div class="converge__item" data-converge-item><div class="tile-ico"><img src="/icons/browser.webp" alt="" width="160" height="160" /></div><span>Website</span></div>
+        <div class="converge__item" data-converge-item><div class="tile-ico"><img src="/icons/phone-reel.webp" alt="" width="160" height="160" /></div><span>Content</span></div>
+        <div class="converge__item" data-converge-item><div class="tile-ico"><img src="/icons/dashboard.webp" alt="" width="160" height="160" /></div><span>Apps</span></div>
+        <div class="converge__item" data-converge-item><div class="tile-ico"><img src="/icons/brandkit.webp" alt="" width="160" height="160" /></div><span>Brand</span></div>
+        <div class="cphone" data-converge-target>
+          <span class="cphone__notch"></span>
+          <div class="cphone__screen">
+            <div class="cphone__empty" data-converge-empty><img src="/brand/burst-cream.png" alt="" width="80" height="80" /></div>
+            <div class="cphone__site" data-converge-site>
+              <div class="cs-bar"><img src="/brand/logo-teal.png" alt="" width="80" height="20" /><i></i></div>
+              <div class="cs-hero">Your business,<br/>chosen first.<br/><b>BOOK NOW</b></div>
+              <div class="cs-row"><div><img src="/icons/phone-reel.webp" alt="" width="80" height="80" /></div><div><img src="/icons/gauge.webp" alt="" width="80" height="80" /></div></div>
+              <div class="cs-stars"><span>★★★★★</span> Loved by locals</div>
+            </div>
           </div>
         </div>
       </div>
-      <h2 class="h2" style="margin-top:36px" data-converge-text>We fix all of it. <span class="hl">In one place.</span></h2>
-      <p class="lead mx-auto" style="margin-top:16px;opacity:.85" data-converge-text>Website, content, apps and brand. One team, one plan.</p>
+      <div class="converge__copy">
+        <h2 class="h2" data-converge-text>We fix all of it. <span class="hl">In one place.</span></h2>
+        <p class="lead" data-converge-text>Website, content, apps and brand. One team, one plan.</p>
+      </div>
     </div>
   </section>
 
   <!-- 4. SERVICES (stacking cards) -->
   <section class="section bg-cream">
     <div class="wrap">
-      <div class="row-between" style="margin-bottom:40px">
+      <div class="row-between head">
         <div><p class="label">What we do</p><h2 class="h2" data-split>Four ways we get you chosen.</h2></div>
         <a class="btn btn-ghost" href="/services">All services <span class="arr">↗</span></a>
       </div>
       <div class="stack-cards">
-        {services.map((s) => (
-          <a class={`svc bg-${s.colour}`} href={`/services/${s.slug}`} data-stack-card>
-            <div class="svc__top"><span>{s.no}</span><span>From {s.from}</span></div>
-            <h3 class="h3">{s.name}</h3>
-            <p class="lead" style="margin:0">{s.line}</p>
-            <img src={s.img} alt="" width="260" height="260" loading="lazy" />
+        {services.map((s, i) => (
+          <a class={`svc bg-${s.colour}`} style={`--i:${i}`} href={`/services/${s.slug}`} data-stack-card>
+            <div class="svc__body">
+              <div class="svc__top"><span class="svc__no">{s.no}</span><span class="svc__price">From {s.from}</span></div>
+              <div>
+                <h3 class="svc__name">{s.name}</h3>
+                <p class="svc__line">{s.line}</p>
+              </div>
+              <ul>{s.points.map((pt) => <li>{pt}</li>)}</ul>
+              <span class="svc__go"><span aria-hidden="true">↗</span>Explore</span>
+            </div>
+            <div class="svc__art"><div class="tile-ico"><img src={s.icon} alt="" width="240" height="240" loading="lazy" /></div></div>
           </a>
         ))}
       </div>
@@ -87,13 +106,14 @@ const names = projects.map((p) => p.name);
   <!-- 5. SELECTED WORK (horizontal) -->
   <section class="section bg-sky hscroll" data-hscroll>
     <div class="wrap" style="width:100%">
-      <div class="row-between" style="margin-bottom:32px">
+      <div class="row-between head">
         <div><p class="label">Selected work</p><h2 class="h2" data-split>Real businesses. Real results.</h2></div>
         <a class="btn btn-teal" href="/work">All work <span class="arr">↗</span></a>
       </div>
       <div class="hscroll__track" data-hscroll-track>
         {projects.map((p) => <WorkCard p={p} />)}
       </div>
+      <p class="hscroll__hint">Swipe to see more →</p>
     </div>
   </section>
 
@@ -101,7 +121,7 @@ const names = projects.map((p) => p.name);
   <section class="section bg-sun">
     <div class="wrap">
       <p class="label">The short version</p>
-      <h2 class="h2" data-split style="margin-bottom:40px">Small studio. Big track record.</h2>
+      <h2 class="h2 head" data-split>Small studio. Big track record.</h2>
       <div class="stats" data-reveal-group>
         <div class="stat"><b data-count="100" data-suffix="+">100+</b><span>websites built</span></div>
         <div class="stat"><b data-count="8" data-suffix="+">8+</b><span>years designing</span></div>
@@ -111,21 +131,20 @@ const names = projects.map((p) => p.name);
     </div>
   </section>
 
-  <!-- 7. HOW IT WORKS (path) -->
-  <section class="section bg-mint" data-path>
+  <!-- 7. HOW IT WORKS (timeline) -->
+  <section class="section bg-mint">
     <div class="wrap">
-      <p class="label">How it works</p>
-      <h2 class="h2" data-split>Tell us. We build. <span class="hl">You get chosen.</span></h2>
-      <div class="path" style="margin-top:20px">
-        <svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path data-path-line d="M8,4 C60,10 90,22 80,38 C70,54 15,52 20,70 C25,88 70,86 88,98" fill="none" stroke="#05504c" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" vector-effect="non-scaling-stroke" />
-        </svg>
-        <img class="path__walker" src="/img/spark-walk.webp" alt="" width="120" height="120" data-path-walker />
-        <div class="path__stops">
-          <div class="path__stop card" data-path-stop><span class="path__no">1</span><h3 class="h3">Tell us</h3><p>A quick call or WhatsApp. You talk, we listen.</p></div>
-          <div class="path__stop card" data-path-stop><span class="path__no">2</span><h3 class="h3">We build</h3><p>Design, words and tech. You see progress every step.</p></div>
-          <div class="path__stop card" data-path-stop><span class="path__no">3</span><h3 class="h3">You get chosen</h3><p>Go live, look the part, and watch enquiries come in.</p></div>
-        </div>
+      <div class="head center">
+        <p class="label">How it works</p>
+        <h2 class="h2" data-split>Tell us. We build. <span class="hl">You get chosen.</span></h2>
+      </div>
+      <Timeline steps={[
+        { tag: 'Step 1 · Day 1', title: 'Tell us', text: 'A quick call or WhatsApp. You talk, we listen and plan.', icon: '/icons/chat.webp' },
+        { tag: 'Step 2 · Week 1–2', title: 'We build', text: 'Design, words and tech. You see progress every step.', icon: '/icons/pencil-star.webp' },
+        { tag: 'Step 3 · Launch', title: 'You get chosen', text: 'Go live, look the part, and watch the enquiries come in.', icon: '/icons/badges.webp' },
+      ]} />
+      <div class="btn-row" style="justify-content:center;margin-top:48px">
+        <a class="btn btn-teal" href="/contact">Start with step 1 <span class="arr">↗</span></a>
       </div>
     </div>
   </section>
@@ -141,7 +160,7 @@ const names = projects.map((p) => p.name);
       </div>
     </div>
     <div class="wrap center" style="padding:40px var(--pad-x) 0">
-      <img src="/img/badges.webp" alt="" width="160" height="160" style="width:140px;margin:0 auto 18px" data-pop />
+      <div class="tile-ico" style="width:120px;margin:0 auto 22px;transform:rotate(-4deg)" data-pop><img src="/icons/badges.webp" alt="" width="160" height="160" /></div>
       <h2 class="h3 mx-auto" style="max-width:20ch" data-split>Our promise: clear prices, honest advice, and work you’re proud to share.</h2>
     </div>
   </section>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Timeline from '../components/Timeline.astro';
 import Cta from '../components/Cta.astro';
 ---
 <Base title="For Startups" description="Launching a UK business? Get your brand, website and social media sorted in one go, from one studio, at startup-friendly prices.">
@@ -35,21 +36,17 @@ import Cta from '../components/Cta.astro';
     </div>
   </section>
 
-  <section class="section bg-sky" data-path>
+  <section class="section bg-sky">
     <div class="wrap">
-      <p class="label">Your first 30 days</p>
-      <h2 class="h2" data-split>From idea to open for business.</h2>
-      <div class="path" style="margin-top:20px">
-        <svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path data-path-line d="M8,4 C60,10 90,22 80,38 C70,54 15,52 20,70 C25,88 70,86 88,98" fill="none" stroke="#05504c" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-        </svg>
-        <img class="path__walker" src="/img/spark-walk.webp" alt="" width="120" height="120" data-path-walker />
-        <div class="path__stops">
-          <div class="path__stop card" data-path-stop><span class="path__no">1</span><h3 class="h3">Week 1: Brand</h3><p>Logo, colours and the look of your business.</p></div>
-          <div class="path__stop card" data-path-stop><span class="path__no">2</span><h3 class="h3">Weeks 2–3: Website</h3><p>Your site built, tested and live on your domain.</p></div>
-          <div class="path__stop card" data-path-stop><span class="path__no">3</span><h3 class="h3">Week 4: Socials</h3><p>Profiles set up and your first posts ready to go.</p></div>
-        </div>
+      <div class="head center">
+        <p class="label">Your first 30 days</p>
+        <h2 class="h2" data-split>From idea to open for business.</h2>
       </div>
+      <Timeline steps={[
+        { tag: 'Week 1', title: 'Brand', text: 'Logo, colours and the look of your business.', icon: '/icons/brandkit.webp' },
+        { tag: 'Weeks 2–3', title: 'Website', text: 'Your site built, tested and live on your domain.', icon: '/icons/browser.webp' },
+        { tag: 'Week 4', title: 'Socials', text: 'Profiles set up and your first posts ready to go.', icon: '/icons/phone-reel.webp' },
+      ]} />
     </div>
   </section>
 
@@ -77,7 +74,7 @@ import Cta from '../components/Cta.astro';
 
   <section class="section bg-mint">
     <div class="wrap grid-2">
-      <img src="/img/plant.webp" alt="" width="340" height="340" style="width:min(64vw,320px);justify-self:center" data-pop class="float" />
+      <div class="tile-ico float" style="width:min(51vw,256px);justify-self:center" data-pop><img src="/icons/plant.webp" alt="" width="300" height="300" loading="lazy" /></div>
       <div>
         <p class="label">After launch</p>
         <h2 class="h2" data-split>We grow with you.</h2>

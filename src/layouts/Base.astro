@@ -47,14 +47,19 @@ const ld = {
 
   <div class="menu" id="menu">
     <nav aria-label="Mobile">
-      <a class="big" href="/">Home</a>
-      {nav.map((n) => <a class="big" href={n.href}>{n.label}</a>)}
-      <a class="big" href="/contact">Contact</a>
+      <a class="big" href="/">Home <small>01</small></a>
+      {nav.map((n, i) => <a class="big" href={n.href}>{n.label} <small>0{i + 2}</small></a>)}
+      <a class="big" href="/contact">Contact <small>0{nav.length + 2}</small></a>
     </nav>
     <div class="menu__foot">
-      <a href={site.phoneHref}>{site.phone}</a>
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-      <a class="btn btn-sun" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us <span class="arr">↗</span></a>
+      <div class="meta">
+        <a href={site.phoneHref}>{site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <div class="row">
+        <a class="btn btn-sun" href="/contact">Start a project</a>
+        <a class="btn btn-ghost" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+      </div>
     </div>
   </div>
 

@@ -12,6 +12,10 @@ import { site } from '../data/site.js';
         <a class="btn btn-ghost" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>
-    <div class="hero__art"><img src={img} alt="" width="460" height="460" loading="lazy" data-pop class="float" /></div>
+    <div class="hero__art cta__art">
+      {img.includes('/img/spark')
+        ? <><div class="hero__blob" style="background:rgba(255,255,255,.5)"></div><img src={img} alt="" width="460" height="460" loading="lazy" data-pop class="float" /></>
+        : <div class="tile-ico float" style="width:min(48vw,260px);transform:rotate(-4deg)" data-pop><img src={img.replace('/img/', '/icons/')} alt="" width="300" height="300" loading="lazy" /></div>}
+    </div>
   </div>
 </section>

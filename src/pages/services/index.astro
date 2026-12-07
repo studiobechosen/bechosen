@@ -22,10 +22,10 @@ const finder = [
       </div>
       <div class="orbit" data-pop="0.2">
         <div class="orbit__ring"></div>
-        <div class="orbit__center"><img src="/img/shop.webp" alt="" width="260" height="260" /></div>
+        <div class="orbit__center"><div class="tile-ico"><img src="/icons/shop.webp" alt="" width="300" height="300" loading="lazy" /></div></div>
         {services.map((s, i) => (
           <a class="orbit__item" href={`/services/${s.slug}`} style={`left:${pos[i][0]};top:${pos[i][1]};translate:-50% -50%`}>
-            <img src={s.img} alt="" width="120" height="120" class={i % 2 ? 'float-2' : 'float'} />
+            <div class={`tile-ico ${i % 2 ? 'float-2' : 'float'}`}><img src={s.icon} alt="" width="160" height="160" /></div>
             <span>{s.name}</span>
           </a>
         ))}
@@ -54,7 +54,7 @@ const finder = [
       <div class="grid-4" style="margin-top:40px" data-reveal-group>
         {services.map((s) => (
           <a class={`tile bg-${s.colour}`} href={`/services/${s.slug}`} data-tilt>
-            <img src={s.img} alt="" width="96" height="96" loading="lazy" />
+            <div class="tile-ico"><img src={s.icon} alt="" width="160" height="160" loading="lazy" /></div>
             <h3>{s.name}</h3>
             <p>{s.line}</p>
             <p style="opacity:1;font-weight:600">From {s.from} ↗</p>

@@ -1,0 +1,15 @@
+---
+/* steps: [{ tag, title, text, icon }] */
+const { steps } = Astro.props;
+---
+<div class="tl" data-tl>
+  <div class="tl__rail" aria-hidden="true"><div class="tl__fill"></div></div>
+  <img class="tl__walker" src="/img/spark-walk.webp" alt="" width="120" height="120" aria-hidden="true" />
+  {steps.map((s, i) => (
+    <div class={`tl__step ${i % 2 ? 'tl__step--r' : 'tl__step--l'}`}>
+      <span class="tl__dot" aria-hidden="true"></span>
+      <div class="tile-ico"><img src={s.icon} alt="" width="160" height="160" loading="lazy" /></div>
+      <div><small>{s.tag}</small><h3>{s.title}</h3><p>{s.text}</p></div>
+    </div>
+  ))}
+</div>

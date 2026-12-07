@@ -20,24 +20,28 @@ export const nav = [
 
 export const services = [
   {
-    slug: 'websites', no: '01', name: 'Websites',
-    line: 'Websites that bring enquiries, not just compliments.',
-    img: '/img/browser.webp', colour: 'sky', from: '£300',
+    slug: 'social-media', no: '01', name: 'Social Media Content',
+    line: 'Reels, posts and carousels that stop the thumb.',
+    points: ['Reels & carousels', 'Monthly content plan', 'Posting done for you'],
+    img: '/img/phone-reel.webp', icon: '/icons/phone-reel.webp', colour: 'sun', from: '£100/mo',
   },
   {
-    slug: 'social-media', no: '02', name: 'Social Media Content',
-    line: 'Reels, posts and carousels that stop the thumb.',
-    img: '/img/phone-reel.webp', colour: 'sun', from: '£100/mo',
+    slug: 'websites', no: '02', name: 'Websites',
+    line: 'Websites that bring enquiries, not just compliments.',
+    points: ['Mobile-first design', 'Fast & SEO-ready', 'Enquiry forms'],
+    img: '/img/browser.webp', icon: '/icons/browser.webp', colour: 'sky', from: '£300',
   },
   {
     slug: 'web-apps', no: '03', name: 'AI Web Apps',
     line: 'Custom apps and dashboards that give you hours back.',
-    img: '/img/dashboard.webp', colour: 'mint', from: '£300',
+    points: ['Bookings & dashboards', 'AI chat tools', 'Built around you'],
+    img: '/img/dashboard.webp', icon: '/icons/dashboard.webp', colour: 'mint', from: '£300',
   },
   {
     slug: 'branding', no: '04', name: 'Graphics & Branding',
     line: 'A brand people remember after one look.',
-    img: '/img/pencil-star.webp', colour: 'lilac', from: 'Quote',
+    points: ['Logo & colours', 'Brand kit', 'Print & social graphics'],
+    img: '/img/pencil-star.webp', icon: '/icons/brandkit.webp', colour: 'lilac', from: 'Quote',
   },
 ];
 

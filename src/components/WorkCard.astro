@@ -1,13 +1,18 @@
 ---
 const { p, eager = false } = Astro.props;
-const host = p.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const host = p.url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
 ---
-<a class="work-card" href={`/work/${p.slug}`}>
-  <div class="browser">
-    <div class="browser__bar"><i></i><i></i><i></i><span>{host}</span></div>
-    <img src={`/work/${p.slug}.webp`} alt={`${p.name} website homepage`} width="1200" height="530" loading={eager ? 'eager' : 'lazy'} />
+<a class="wcard" href={`/work/${p.slug}`}>
+  <div class={`wcard__media bg-${p.colour}`}>
+    <div class="browser">
+      <div class="browser__bar"><i></i><i></i><i></i><span>{host}</span></div>
+      <img src={`/work/${p.slug}.webp`} alt={`${p.name} website homepage`} width="1200" height="530" loading={eager ? 'eager' : 'lazy'} />
+    </div>
   </div>
-  <div class="work-card__meta"><span>{p.industry} · {p.place}</span><span>{p.type}</span></div>
-  <h3>{p.name}</h3>
-  <p style="margin:0;opacity:.8">{p.line}</p>
+  <div class="wcard__body">
+    <div class="wcard__chips"><span class="chip">{p.type}</span><span class="chip">{p.place}</span></div>
+    <h3>{p.name}</h3>
+    <p>{p.line}</p>
+    <div class="wcard__foot"><span>View project</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>

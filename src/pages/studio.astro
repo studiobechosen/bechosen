@@ -7,12 +7,6 @@ const promises = [
   { n: 'You own it all', t: 'Your website, files and accounts are yours. Always.' },
   { n: 'Honest advice', t: 'If you don’t need something, we’ll tell you.' },
 ];
-const team = [
-  { r: 'Design', t: 'Websites, brands and graphics', c: 'sun' },
-  { r: 'Development', t: 'Websites, apps and dashboards', c: 'mint' },
-  { r: 'Content', t: 'Reels, posts and carousels', c: 'coral' },
-  { r: 'Growth', t: 'Google profiles and SEO', c: 'sky' },
-];
 ---
 <Base title="The Studio" description="BeChosen is a UK-registered creative studio with 8+ years of experience and 100+ websites built. Clear prices, fast replies and honest advice.">
 
@@ -41,7 +35,7 @@ const team = [
     <div class="wrap">
       <div class="row-between" style="margin-bottom:40px">
         <div><p class="label">Our promises</p><h2 class="h2" data-split>What you can count on.</h2></div>
-        <img src="/img/badges.webp" alt="" width="140" height="140" style="width:120px" data-pop />
+        <div class="tile-ico" style="width:108px" data-pop><img src="/icons/badges.webp" alt="" width="300" height="300" loading="lazy" /></div>
       </div>
       <div class="grid-4" data-reveal-group>
         {promises.map((p, i) => <div class={`tile bg-${['mint','sky','lilac','sun'][i]}`} data-tilt><span class="num">0{i + 1}</span><h3>{p.n}</h3><p>{p.t}</p></div>)}
@@ -60,7 +54,7 @@ const team = [
         <div class="bub them">Morning! Your homepage is ready to preview 👀</div>
         <div class="bub me">Love it. Can we make the button yellow?</div>
         <div class="bub them">Done. Refresh and have a look ✓</div>
-        <img src="/img/chat.webp" alt="" width="110" height="110" style="width:100px" />
+        <div class="tile-ico" style="width:90px"><img src="/icons/chat.webp" alt="" width="300" height="300" loading="lazy" /></div>
       </div>
     </div>
   </section>
@@ -68,15 +62,13 @@ const team = [
   <section class="section bg-sky">
     <div class="wrap">
       <p class="label">The team</p>
-      <h2 class="h2" data-split style="max-width:14ch">Designers, developers and content makers.</h2>
-      <div class="grid-4" style="margin-top:40px" data-reveal-group>
-        {team.map((m) => (
-          <div class="tile">
-            <div class={`bg-${m.c}`} style="aspect-ratio:1;border-radius:16px;display:grid;place-items:center"><img src="/brand/burst-teal.png" alt="" width="80" height="80" style="width:38%" /></div>
-            <h3>{m.r}</h3><p>{m.t}</p>
-          </div>
+      <h2 class="h2" data-split style="max-width:16ch">Five people. One goal: <span class="hl">get you chosen.</span></h2>
+      <div class="team" style="margin-top:44px" data-reveal-group>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <figure><img src={`/team/m${n}.webp`} alt="BeChosen team member" width="640" height="640" loading="lazy" /></figure>
         ))}
       </div>
+      <p class="lead" style="margin-top:56px" data-reveal>Design, development, content and growth, all under one roof in London.</p>
     </div>
   </section>
 

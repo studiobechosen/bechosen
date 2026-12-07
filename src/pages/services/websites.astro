@@ -16,7 +16,7 @@ const picks = projects.filter((p) => ['vaerlo', 'pereira-rosh', 'a-to-z-roofing'
       </div>
       <div class="hero__art">
         <div class="hero__blob" style="background:var(--white)"></div>
-        <img src="/img/browser.webp" alt="A website on a browser window" width="380" height="380" data-pop="0.2" class="float" />
+        <div class="tile-ico float" data-pop="0.2"><img src="/icons/browser.webp" alt="A website on a browser window" width="300" height="300" loading="lazy" /></div>
       </div>
     </div>
   </section>
@@ -71,14 +71,16 @@ const picks = projects.filter((p) => ['vaerlo', 'pereira-rosh', 'a-to-z-roofing'
         <h2 class="h2" data-split>Fast, so nobody leaves.</h2>
         <p class="lead" style="margin-top:20px" data-reveal>Slow sites lose customers. We aim for 90+ on Google’s speed test, plus the SEO basics that help you get found.</p>
       </div>
+      <div>
       <div class="gauge mx-auto" data-gauge>
         <svg viewBox="0 0 200 115" aria-hidden="true">
           <path d="M15,105 A85,85 0 0 1 185,105" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" />
-          <path d="M15,105 A85,85 0 0 1 60,30" fill="none" stroke="#ff7a5c" stroke-width="22" stroke-linecap="round" />
+          <path d="M15,105 A85,85 0 0 1 60,30" fill="none" stroke="#e8603f" stroke-width="22" stroke-linecap="round" />
           <path d="M150,35 A85,85 0 0 1 185,105" fill="none" stroke="#05504c" stroke-width="22" stroke-linecap="round" />
         </svg>
         <span class="needle"></span>
-        <div class="gauge__val"><span data-count="95">95</span></div>
+      </div>
+      <div class="gauge__val" style="margin-top:14px !important"><span data-count="95">95</span><small style="display:block;font-family:var(--f-body);font-size:14px;font-weight:500;opacity:.7;margin-top:6px">Google speed score</small></div>
       </div>
     </div>
   </section>
