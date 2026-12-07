@@ -8,16 +8,20 @@ const feat = projects[0];
 ---
 <Base title="Our Work" description="Websites, web apps and online shops we’ve built for UK businesses, from estate agents and salons to roofers and perfume brands.">
 
-  <section class="section bg-sky phero" style="min-height:70svh" data-hero>
-    <div class="wrap">
-      <p class="label" data-reveal>Our work</p>
-      <h1 class="h1" data-split style="max-width:12ch">100+ websites. Here are a few <span class="hl">favourites.</span></h1>
+  <section class="section bg-sky phero work-hero" data-hero>
+    <div class="wrap work-hero__grid">
+      <div>
+        <p class="label" data-reveal>Our work</p>
+        <h1 class="h1" data-split style="max-width:12ch">100+ websites. Here are a few <span class="hl">favourites.</span></h1>
+        <p class="lead" style="margin-top:20px" data-reveal="0.4">Estate agents, salons, roofers, shops and more. Real UK businesses, now getting found.</p>
+      </div>
+      <img class="work-hero__art float" src="/img/spark-magnify.webp" alt="" width="300" height="300" data-pop="0.3" />
     </div>
   </section>
 
   <section class="section bg-cream">
     <div class="wrap">
-      <div class="chips" role="group" aria-label="Filter projects" style="margin-bottom:36px">
+      <div class="chips scroll" role="group" aria-label="Filter projects" style="margin-bottom:28px">
         {types.map((t, i) => <button class={`pill${i === 0 ? ' is-on' : ''}`} data-filter={t}>{t}</button>)}
       </div>
       <div class="grid-3" id="work-grid">

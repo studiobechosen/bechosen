@@ -44,7 +44,7 @@ const promises = [
         <div><p class="label">Our promises</p><h2 class="h2" data-split>What you can count on.</h2></div>
         <div class="tile-ico" style="width:108px" data-pop><img src="/icons/badges.webp" alt="" width="300" height="300" loading="lazy" /></div>
       </div>
-      <div class="grid-4" data-reveal-group>
+      <div class="grid-4 promises" data-reveal-group>
         {promises.map((p, i) => <div class={`tile bg-${['mint','sky','lilac','sun'][i]}`} data-tilt><span class="num">0{i + 1}</span><h3>{p.n}</h3><p>{p.t}</p></div>)}
       </div>
     </div>

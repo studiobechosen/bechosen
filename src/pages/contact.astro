@@ -21,11 +21,11 @@ const budgets = ['Under £500', '£500–£1,000', '£1,000–£3,000', '£3,000
         <div class="fstep on" data-step="1">
           <fieldset class="field">
             <legend>What do you need?</legend>
-            <div class="chips">{svc.map((s) => <label class="opt"><input type="checkbox" name="services" value={s} /><span>{s}</span></label>)}</div>
+            <div class="chips scroll">{svc.map((s) => <label class="opt"><input type="checkbox" name="services" value={s} /><span>{s}</span></label>)}</div>
           </fieldset>
           <fieldset class="field">
             <legend>Rough budget</legend>
-            <div class="chips">{budgets.map((b) => <label class="opt"><input type="radio" name="budget" value={b} /><span>{b}</span></label>)}</div>
+            <div class="chips scroll">{budgets.map((b) => <label class="opt"><input type="radio" name="budget" value={b} /><span>{b}</span></label>)}</div>
           </fieldset>
           <button type="button" class="btn btn-teal" data-next style="justify-self:start">Next <span class="arr">→</span></button>
         </div>
@@ -53,10 +53,10 @@ const budgets = ['Under £500', '£500–£1,000', '£1,000–£3,000', '£3,000
     <div class="wrap">
       <p class="label">Prefer to talk?</p>
       <h2 class="h2" data-split style="margin-bottom:36px">Pick whatever’s easiest.</h2>
-      <div class="grid-3" data-reveal-group>
+      <div class="grid-3 talk" data-reveal-group>
         <a class="tile" href={site.whatsapp} target="_blank" rel="noopener" data-tilt><span class="num">WhatsApp</span><p>Fastest way to reach us.</p></a>
-        <a class="tile" href={site.phoneHref} data-tilt><span class="num" style="font-size:36px">{site.phone}</span><p>Call us, Monday to Friday.</p></a>
-        <a class="tile" href={`mailto:${site.email}`} data-tilt><span class="num" style="font-size:30px;word-break:break-all">{site.email}</span><p>For briefs and files.</p></a>
+        <a class="tile" href={site.phoneHref} data-tilt><span class="num">{site.phone}</span><p>Call us, Monday to Friday.</p></a>
+        <a class="tile" href={`mailto:${site.email}`} data-tilt><span class="num" style="word-break:break-all">{site.email}</span><p>For briefs and files.</p></a>
       </div>
     </div>
   </section>
@@ -103,12 +103,18 @@ const budgets = ['Under £500', '£500–£1,000', '£1,000–£3,000', '£3,000
         page: location.pathname,
       };
       try {
-        const r = await fetch(url + '/rest/v1/enquiries', {
+        const save = fetch(url + '/rest/v1/enquiries', {
           method: 'POST',
           headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
           body: JSON.stringify(body),
-        });
-        if (!r.ok) throw new Error(r.status);
+        }).then((r) => r.ok);
+        const mail = fetch('/api/enquiry', {
+          method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        }).then((r) => r.ok).catch(() => false);
+        const [a, b] = await Promise.all([save.catch(() => false), mail]);
+        if (!a && !b) throw new Error('send');
         location.href = '/thank-you';
       } catch (e) {
         err.textContent = 'Sorry, that didn’t send. Please WhatsApp or email us instead.';

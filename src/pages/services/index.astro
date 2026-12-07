@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
 import { services } from '../../data/site.js';
-const pos = [['50%','0%'],['100%','50%'],['50%','100%'],['0%','50%']];
+const pos = [['50%','8%'],['91%','50%'],['50%','92%'],['9%','50%']];
 const finder = [
   { q: 'Nobody finds me on Google', a: 'websites', t: 'A fast website with local SEO, so you show up when people search.' },
   { q: 'My Instagram is dead', a: 'social-media', t: 'Monthly reels, posts and carousels that keep you in people’s feeds.' },
@@ -37,7 +37,7 @@ const finder = [
     <div class="wrap">
       <p class="label">Not sure where to start?</p>
       <h2 class="h2" data-split>What’s bugging you most?</h2>
-      <div class="chips" style="margin-top:32px" role="group" aria-label="Pick a problem">
+      <div class="chips scroll" style="margin-top:32px" role="group" aria-label="Pick a problem">
         {finder.map((f, i) => <button class={`pill${i === 0 ? ' is-on' : ''}`} data-finder={i}>{f.q}</button>)}
       </div>
       <div class="card" style="margin-top:28px;max-width:640px;display:grid;gap:16px" aria-live="polite">
@@ -59,7 +59,7 @@ const finder = [
           </a>
         ))}
       </div>
-      <p class="lead" style="margin-top:32px" data-reveal>Your brand shapes the website. The website catches the people your content brings in. Your app looks after them after that.</p>
+      <p class="lead" style="margin-top:44px" data-reveal>Your brand shapes the website. The website catches the people your content brings in. Your app looks after them after that.</p>
     </div>
   </section>
 

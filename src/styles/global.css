@@ -630,3 +630,75 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .team figure:nth-child(5):last-child { grid-column: 4 / span 2; }
 }
 @media (min-width: 900px) { .sky .sun { right: auto; left: 52%; top: 2%; width: 150px; } }
+
+/* =========================================================
+   v4 refinements (Dec round 3)
+   ========================================================= */
+/* swipeable pill rows */
+.chips.scroll { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: calc(var(--pad-x) * -1); padding: 4px var(--pad-x) 8px; gap: 8px; scroll-padding-inline: var(--pad-x); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--pad-x), #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 var(--pad-x), #000 calc(100% - 44px), transparent); }
+.chips.scroll::-webkit-scrollbar { display: none; }
+.chips.scroll > * { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
+.form .chips.scroll { margin-inline: -22px; padding-inline: 22px; scroll-padding-inline: 22px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 36px), transparent); }
+@media (min-width: 900px) { .chips.scroll { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; -webkit-mask-image: none; mask-image: none; } .form .chips.scroll { margin-inline: 0; padding-inline: 0; } }
+
+/* form pill size: no uppercase labels inside chips */
+.field .opt span { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 13px; min-height: 36px; padding: 0 14px; }
+.field legend { margin-bottom: 10px; }
+.form .fstep { gap: 22px; }
+
+/* footer: one column, links stacked */
+@media (max-width: 699px) {
+  .footer__cols { grid-template-columns: 1fr; gap: 24px; }
+  .footer__cols a, .footer__cols span { display: block !important; margin: 0; padding: 5px 0; }
+}
+
+/* services orbit: keep everything inside the screen */
+@media (max-width: 899px) {
+  .orbit { width: min(74vw, 360px); }
+  .orbit__item { width: 19%; font-size: 11px; }
+  .orbit__item span { width: 78px; line-height: 1.15; }
+  .orbit__center { inset: 33%; }
+}
+.svc-list a { padding: 20px; min-height: 120px; }
+
+/* home work section: lighter on mobile */
+@media (max-width: 899px) {
+  .hscroll .sky .c2 { display: none; }
+  .hscroll .sky .sun { width: 84px; top: 1%; right: 3%; }
+  .hscroll .sky .c1 { top: 4%; width: 140px; }
+}
+.stats-sec { position: relative; overflow: hidden; }
+.stats-sec > .wrap { position: relative; z-index: 1; }
+.stats-sec .sky .birds { top: 9%; width: clamp(90px, 12vw, 160px); }
+
+/* work page hero */
+.work-hero { min-height: auto; padding-bottom: 40px; }
+.work-hero__grid { display: grid; gap: 8px; align-items: center; }
+.work-hero__art { width: min(44vw, 190px); justify-self: end; margin-top: -6px; }
+@media (min-width: 900px) { .work-hero__grid { grid-template-columns: 1.4fr 1fr; } .work-hero__art { width: 280px; justify-self: center; } .work-hero { padding-bottom: 80px; } }
+
+/* studio promises: one per row on mobile */
+@media (max-width: 699px) {
+  .promises { grid-template-columns: 1fr; gap: 10px; }
+  .promises .tile { grid-template-columns: 52px 1fr; column-gap: 14px; row-gap: 2px; padding: 18px; }
+  .promises .tile .num { grid-row: span 2; font-size: 30px; }
+  .promises .tile h3 { font-size: 17px; }
+}
+
+/* packages compare table */
+.tbl { font-size: 13px; line-height: 1.3; }
+.tbl th, .tbl td { padding: 11px 10px; white-space: nowrap; }
+.tbl th { font-size: 11px; }
+.tbl-wrap { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tbl-wrap::-webkit-scrollbar { display: none; }
+@media (min-width: 900px) { .tbl { font-size: 16px; } .tbl th, .tbl td { padding: 16px 14px; } }
+
+/* faq smooth */
+.faq__a { overflow: hidden; }
+.faq details.closing summary::after { transform: rotate(0deg); }
+
+/* contact: talk tiles */
+.talk .tile .num { font-size: 26px; }
+.talk .tile p { font-size: 14px; }
+.talk .tile { padding: 18px 20px; gap: 4px; }
+@media (min-width: 900px) { .talk .tile .num { font-size: 30px; } }
