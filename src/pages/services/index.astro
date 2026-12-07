@@ -51,13 +51,11 @@ const finder = [
     <div class="wrap">
       <p class="label">Better together</p>
       <h2 class="h2" data-split style="max-width:14ch">One plan. Every piece connected.</h2>
-      <div class="grid-4" style="margin-top:40px" data-reveal-group>
+      <div class="svc-list" style="margin-top:36px" data-reveal-group>
         {services.map((s) => (
-          <a class={`tile bg-${s.colour}`} href={`/services/${s.slug}`} data-tilt>
+          <a href={`/services/${s.slug}`}>
             <div class="tile-ico"><img src={s.icon} alt="" width="160" height="160" loading="lazy" /></div>
-            <h3>{s.name}</h3>
-            <p>{s.line}</p>
-            <p style="opacity:1;font-weight:600">From {s.from} ↗</p>
+            <div><h3>{s.name}</h3><p>{s.line}</p><b>From {s.from} ↗</b></div>
           </a>
         ))}
       </div>
@@ -74,7 +72,7 @@ const finder = [
     </div>
   </section>
 
-  <Cta title="Tell us the goal. We’ll pick the tools." bg="coral" img="/img/spark-speech.webp" />
+  <Cta title="Tell us the goal. We’ll pick the tools." bg="coral" img="/img/spark-wave.webp" />
 
   <script define:vars={{ finder }}>
     const text = document.getElementById('finder-text');

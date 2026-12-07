@@ -1,6 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
+const team = [
+  { n: 'Dawood Ahmed', r: 'Lead Web Designer' },
+  { n: 'Hassan Manzoor', r: 'Founder & Creative Director' },
+  { n: 'Osaf Adan', r: 'AI & Web Developer' },
+  { n: 'Shahrukh', r: 'Graphic Designer' },
+  { n: 'Faiza Rani', r: 'Social Media & Content Manager' },
+];
 const promises = [
   { n: 'Clear prices', t: 'A fixed quote before we start. No surprise bills.' },
   { n: 'Fast replies', t: 'We answer within one working day. Usually much sooner.' },
@@ -8,14 +15,14 @@ const promises = [
   { n: 'Honest advice', t: 'If you don’t need something, we’ll tell you.' },
 ];
 ---
-<Base title="The Studio" description="BeChosen is a UK-registered creative studio with 8+ years of experience and 100+ websites built. Clear prices, fast replies and honest advice.">
+<Base title="The Studio" description="BeChosen is a UK-registered creative studio designing since 2018, with 100+ websites built. Clear prices, fast replies and honest advice.">
 
   <section class="section bg-lilac phero" data-hero>
     <div class="wrap hero__grid">
       <div>
         <p class="label" data-reveal>The studio</p>
         <h1 class="h1" data-split>We treat your business like <span class="hl">it’s ours.</span></h1>
-        <p class="lead" style="margin-top:22px" data-reveal="0.5">A small, focused team. 8+ years. 100+ websites.</p>
+        <p class="lead" style="margin-top:22px" data-reveal="0.5">A small, focused team. Designing since 2018. 100+ websites.</p>
       </div>
       <div class="hero__art">
         <div class="hero__blob"></div>
@@ -64,13 +71,13 @@ const promises = [
       <p class="label">The team</p>
       <h2 class="h2" data-split style="max-width:16ch">Five people. One goal: <span class="hl">get you chosen.</span></h2>
       <div class="team" style="margin-top:44px" data-reveal-group>
-        {[1, 2, 3, 4, 5].map((n) => (
-          <figure><img src={`/team/m${n}.webp`} alt="BeChosen team member" width="640" height="640" loading="lazy" /></figure>
+        {team.map((m, i) => (
+          <figure><img src={`/team/m${i + 1}.webp`} alt={m.n} width="640" height="640" loading="lazy" /><figcaption><b>{m.n}</b><span>{m.r}</span></figcaption></figure>
         ))}
       </div>
       <p class="lead" style="margin-top:56px" data-reveal>Design, development, content and growth, all under one roof in London.</p>
     </div>
   </section>
 
-  <Cta title="Let’s get to know your business." bg="coral" img="/img/spark-speech.webp" />
+  <Cta title="Let’s get to know your business." bg="coral" img="/img/spark-wave.webp" />
 </Base>

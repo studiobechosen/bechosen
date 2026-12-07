@@ -11,7 +11,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 /* ---------- Smooth scroll ---------- */
 let lenis;
 if (!reduce) {
-  lenis = new Lenis({ duration: 1.35, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+  lenis = new Lenis({ duration: 1.5, wheelMultiplier: 0.85, touchMultiplier: 1.1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -184,19 +184,32 @@ if (!reduce) {
     });
   });
 
-  /* timeline: line fills, Spark walks down, steps light up */
-  $$('[data-tl]').forEach((tlEl) => {
+  /* timeline: pinned; line fills, Spark walks, steps light up */
+  $$('[data-tlsec]').forEach((sec) => {
+    const tlEl = sec.querySelector('[data-tl]');
     const fill = tlEl.querySelector('.tl__fill');
     const walker = tlEl.querySelector('.tl__walker');
+    const rail = tlEl.querySelector('.tl__rail');
     const steps = [...tlEl.querySelectorAll('.tl__step')];
     steps.forEach((s) => s.classList.add('is-dim'));
-    const st = { trigger: tlEl, start: 'top 62%', end: 'bottom 62%', scrub: 1.4 };
-    gsap.to(fill, { scaleY: 1, ease: 'none', scrollTrigger: st });
-    if (walker) gsap.to(walker, { y: () => tlEl.offsetHeight - 40, ease: 'none', scrollTrigger: { ...st, invalidateOnRefresh: true } });
-    steps.forEach((s) => ScrollTrigger.create({
-      trigger: s, start: 'top 64%',
-      onEnter: () => s.classList.remove('is-dim'), onLeaveBack: () => s.classList.add('is-dim'),
-    }));
+    const horiz = () => isDesktop();
+    const dist = () => (horiz() ? rail.offsetWidth : rail.offsetHeight) - 10;
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: sec, start: 'top top', end: () => '+=' + (isDesktop() ? 1700 : 1500), scrub: 1.5, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+        onUpdate: (self) => steps.forEach((s, i) => s.classList.toggle('is-dim', self.progress < (i + 0.15) / steps.length)),
+      },
+    });
+    tl.fromTo(fill, { scaleX: () => (horiz() ? 0 : 1), scaleY: () => (horiz() ? 1 : 0) }, { scaleX: 1, scaleY: 1, ease: 'none', duration: 1 }, 0);
+    if (walker) tl.fromTo(walker, { x: 0, y: 0 }, { x: () => (horiz() ? dist() : 0), y: () => (horiz() ? 0 : dist()), ease: 'none', duration: 1 }, 0);
+  });
+
+  /* stats rise softly with the scroll */
+  $$('[data-rise]').forEach((g) => {
+    gsap.from(g.children, {
+      y: 70, opacity: 0, stagger: 0.12, ease: 'power2.out',
+      scrollTrigger: { trigger: g, start: 'top 92%', end: 'top 45%', scrub: 1.4 },
+    });
   });
 
   /* ticks cascade */

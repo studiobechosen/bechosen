@@ -49,14 +49,14 @@ const names = projects.map((p) => p.name);
 
   <!-- 3. THE TURN (converge) -->
   <section class="section bg-teal converge" data-converge>
-    <div class="wrap" style="width:100%">
+    <div class="wrap converge__grid" style="width:100%">
       <div class="converge__stage">
         <span class="converge__ring" aria-hidden="true"></span>
         <span class="converge__ring r2" aria-hidden="true"></span>
-        <div class="converge__item" data-converge-item><div class="tile-ico"><img src="/icons/browser.webp" alt="" width="160" height="160" /></div><span>Website</span></div>
-        <div class="converge__item" data-converge-item><div class="tile-ico"><img src="/icons/phone-reel.webp" alt="" width="160" height="160" /></div><span>Content</span></div>
-        <div class="converge__item" data-converge-item><div class="tile-ico"><img src="/icons/dashboard.webp" alt="" width="160" height="160" /></div><span>Apps</span></div>
-        <div class="converge__item" data-converge-item><div class="tile-ico"><img src="/icons/brandkit.webp" alt="" width="160" height="160" /></div><span>Brand</span></div>
+        <div class="converge__item" data-converge-item><div class="tile-ico"><img src="/icons/browser.webp" alt="" width="200" height="200" /></div><span>Website</span></div>
+        <div class="converge__item" data-converge-item><div class="tile-ico"><img src="/icons/phone-reel.webp" alt="" width="200" height="200" /></div><span>Content</span></div>
+        <div class="converge__item" data-converge-item><div class="tile-ico"><img src="/icons/dashboard.webp" alt="" width="200" height="200" /></div><span>Apps</span></div>
+        <div class="converge__item" data-converge-item><div class="tile-ico"><img src="/icons/brandkit.webp" alt="" width="200" height="200" /></div><span>Brand</span></div>
         <div class="cphone" data-converge-target>
           <span class="cphone__notch"></span>
           <div class="cphone__screen">
@@ -71,14 +71,21 @@ const names = projects.map((p) => p.name);
         </div>
       </div>
       <div class="converge__copy">
+        <p class="label" data-converge-text>The fix</p>
         <h2 class="h2" data-converge-text>We fix all of it. <span class="hl">In one place.</span></h2>
         <p class="lead" data-converge-text>Website, content, apps and brand. One team, one plan.</p>
+        <ul class="converge__ticks">
+          <li data-converge-text><img src="/icons/browser.webp" alt="" width="40" height="40" />A website that brings enquiries</li>
+          <li data-converge-text><img src="/icons/phone-reel.webp" alt="" width="40" height="40" />Content that keeps you seen</li>
+          <li data-converge-text><img src="/icons/dashboard.webp" alt="" width="40" height="40" />Apps that save you hours</li>
+          <li data-converge-text><img src="/icons/brandkit.webp" alt="" width="40" height="40" />A brand people remember</li>
+        </ul>
       </div>
     </div>
   </section>
 
   <!-- 4. SERVICES (stacking cards) -->
-  <section class="section bg-cream">
+  <section class="section bg-cream stack-sec">
     <div class="wrap">
       <div class="row-between head">
         <div><p class="label">What we do</p><h2 class="h2" data-split>Four ways we get you chosen.</h2></div>
@@ -105,6 +112,14 @@ const names = projects.map((p) => p.name);
 
   <!-- 5. SELECTED WORK (horizontal) -->
   <section class="section bg-sky hscroll" data-hscroll>
+    <div class="sky" aria-hidden="true">
+      <img class="sun" src="/sky/sun.webp" alt="" width="513" height="520" />
+      <img class="cloud c1" src="/sky/cloud1.webp" alt="" width="520" height="377" />
+      <img class="cloud c2" src="/sky/cloud2.webp" alt="" width="520" height="215" />
+      <img class="cloud c3" src="/sky/cloud1.webp" alt="" width="520" height="377" />
+      <img class="birds" src="/sky/birds.webp" alt="" width="520" height="252" />
+      <img class="birds b2" src="/sky/birds.webp" alt="" width="520" height="252" />
+    </div>
     <div class="wrap" style="width:100%">
       <div class="row-between head">
         <div><p class="label">Selected work</p><h2 class="h2" data-split>Real businesses. Real results.</h2></div>
@@ -122,9 +137,9 @@ const names = projects.map((p) => p.name);
     <div class="wrap">
       <p class="label">The short version</p>
       <h2 class="h2 head" data-split>Small studio. Big track record.</h2>
-      <div class="stats" data-reveal-group>
+      <div class="stats" data-rise>
         <div class="stat"><b data-count="100" data-suffix="+">100+</b><span>websites built</span></div>
-        <div class="stat"><b data-count="8" data-suffix="+">8+</b><span>years designing</span></div>
+        <div class="stat"><b><small>Since</small> 2018</b><span>designing websites</span></div>
         <div class="stat"><b data-count="300" data-prefix="£">£300</b><span>websites from</span></div>
         <div class="stat"><b data-count="1">1</b><span>working day to reply</span></div>
       </div>
@@ -132,7 +147,7 @@ const names = projects.map((p) => p.name);
   </section>
 
   <!-- 7. HOW IT WORKS (timeline) -->
-  <section class="section bg-mint">
+  <section class="section bg-mint tlsec" data-tlsec>
     <div class="wrap">
       <div class="head center">
         <p class="label">How it works</p>
@@ -143,7 +158,7 @@ const names = projects.map((p) => p.name);
         { tag: 'Step 2 · Week 1–2', title: 'We build', text: 'Design, words and tech. You see progress every step.', icon: '/icons/pencil-star.webp' },
         { tag: 'Step 3 · Launch', title: 'You get chosen', text: 'Go live, look the part, and watch the enquiries come in.', icon: '/icons/badges.webp' },
       ]} />
-      <div class="btn-row" style="justify-content:center;margin-top:48px">
+      <div class="btn-row inline" style="justify-content:center;margin-top:28px">
         <a class="btn btn-teal" href="/contact">Start with step 1 <span class="arr">↗</span></a>
       </div>
     </div>
