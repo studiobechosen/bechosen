@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+const days = Array.from({ length: 28 }, (_, i) => i + 1);
+const postMap = { 1: 'r', 3: '', 5: 'c', 8: 'r', 10: '', 12: 'c', 15: 'r', 17: '', 19: 'c', 22: 'r', 24: '', 26: 'c' };
+const formats = [
+  { n: 'Reels', t: 'Short videos that get you seen by new people.', c: 'var(--coral)' },
+  { n: 'Carousels', t: 'Swipe posts that teach and build trust.', c: 'var(--sun)' },
+  { n: 'Posts', t: 'Clean branded graphics for offers and news.', c: 'var(--sky)' },
+  { n: 'Google posts', t: 'Updates on your Google profile, so locals see you’re active.', c: 'var(--mint)' },
+];
+---
+<Base title="Social Media Content" description="Reels, carousels and posts made for your UK business, from £100 a month. We plan, design and post, so you stay visible without the stress.">
+
+  <section class="section bg-sun phero" data-hero>
+    <div class="wrap hero__grid">
+      <div>
+        <p class="label" data-reveal>Social media content · from £100/mo</p>
+        <h1 class="h1" data-split>Content that stops the thumb.</h1>
+        <p class="lead" style="margin-top:22px" data-reveal="0.5">Reels, posts and carousels that make people stop, trust you and message you.</p>
+        <div class="btn-row" style="margin-top:30px" data-reveal="0.6"><a class="btn btn-teal" href="/contact">Get a content plan <span class="arr">↗</span></a></div>
+      </div>
+      <div class="hero__art">
+        <div class="hero__blob" style="background:var(--white)"></div>
+        <img src="/img/phone-reel.webp" alt="A phone playing a short video reel" width="380" height="380" data-pop="0.2" class="float" />
+        <span class="sticker float-2" style="top:10%;right:4%">❤ 1.2k</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap grid-2">
+      <div>
+        <p class="label">Drag the line</p>
+        <h2 class="h2" data-split>Same business. <span class="hl">Different first impression.</span></h2>
+        <p class="lead" style="margin-top:20px" data-reveal>A tidy, on-brand feed tells people you’re serious before they read a word.</p>
+      </div>
+      <div class="ba" id="ba" data-reveal style="--x:50%">
+        <div class="ba__side ba__before">{Array.from({ length: 12 }).map(() => <i></i>)}</div>
+        <div class="ba__side ba__after">
+          {Array.from({ length: 12 }).map((_, i) => <i style={`background:${['var(--teal)','var(--sun)','var(--coral)','var(--mint)','var(--lilac)','var(--sky)'][i % 6]}`}></i>)}
+        </div>
+        <span class="ba__tag" style="left:12px">Before</span>
+        <span class="ba__tag" style="right:12px;background:var(--teal);color:var(--cream)">After</span>
+        <div class="ba__handle"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" style="position:absolute;inset:0;opacity:0;cursor:ew-resize;width:100%;height:100%" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-lilac">
+    <div class="wrap grid-2">
+      <div>
+        <p class="label">Done for you</p>
+        <h2 class="h2" data-split>Posted for you. Every week.</h2>
+        <p class="lead" style="margin-top:20px" data-reveal>We plan the month, make the content and post it. You just run your business.</p>
+        <div class="chips" style="margin-top:24px;font-size:14px" data-reveal>
+          <span class="pill" style="border-color:var(--teal)"><i style="width:10px;height:10px;border-radius:50%;background:var(--teal)"></i>Reel</span>
+          <span class="pill"><i style="width:10px;height:10px;border-radius:50%;background:var(--coral)"></i>Post</span>
+          <span class="pill"><i style="width:10px;height:10px;border-radius:50%;background:var(--sun)"></i>Carousel</span>
+        </div>
+      </div>
+      <div class="cal" data-calendar>
+        {['M','T','W','T','F','S','S'].map((d) => <span class="dn">{d}</span>)}
+        {days.map((d) => <span class={`day${d in postMap ? ' is-post ' + postMap[d] : ''}`}>{d}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-coral">
+    <div class="wrap">
+      <p class="label">What we make</p>
+      <h2 class="h2" data-split style="max-width:14ch">Every format your customers scroll.</h2>
+      <div class="grid-4" style="margin-top:40px" data-reveal-group>
+        {formats.map((f) => (
+          <div class="tile" data-tilt>
+            <div style={`aspect-ratio:4/5;border-radius:14px;background:${f.c};display:grid;place-items:center`}><img src="/brand/burst-teal.png" alt="" width="64" height="64" style="width:56px" /></div>
+            <h3>{f.n}</h3><p>{f.t}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-mint">
+    <div class="wrap grid-2">
+      <img src="/img/gift.webp" alt="" width="360" height="360" style="width:min(70vw,340px)" data-pop class="float" />
+      <div>
+        <p class="label">What you get</p>
+        <h2 class="h2" data-split>No guesswork. Just a busier feed.</h2>
+        <ul class="ticks" style="margin-top:28px" data-ticks>
+          <li><span class="tick">✓</span>A monthly content plan</li>
+          <li><span class="tick">✓</span>Designed posts in your brand</li>
+          <li><span class="tick">✓</span>Reels with captions and music</li>
+          <li><span class="tick">✓</span>Captions and hashtags written</li>
+          <li><span class="tick">✓</span>Google profile kept fresh</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Ready to be seen every week?" bg="sky" img="/img/megaphone.webp" text="Plans from £100 a month. Cancel any time." />
+
+  <script>
+    const ba = document.getElementById('ba');
+    const r = ba?.querySelector('input');
+    r?.addEventListener('input', () => ba.style.setProperty('--x', r.value + '%'));
+  </script>
+</Base>

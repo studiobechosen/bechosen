@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+const oneOff = [
+  { n: 'Starter Website', p: '£300', s: 'from', items: ['Up to 5 pages', 'Mobile-first design', 'Contact form & WhatsApp', 'SEO basics', 'Live on your domain'] },
+  { n: 'Business Website', p: 'Quote', s: '', feat: true, items: ['Custom design', 'Service & area pages', 'Bookings or shop', 'Speed & SEO setup', 'Google profile setup'] },
+  { n: 'AI Web App', p: '£300', s: 'from', items: ['Dashboards & portals', 'Bookings & payments', 'AI chat features', 'Secure logins', 'Training & support'] },
+];
+const monthly = [
+  { n: 'Social Starter', p: '£100', s: '/mo from', items: ['Monthly content plan', 'Branded posts', 'Captions & hashtags', 'Posted for you'] },
+  { n: 'Social Growth', p: 'Quote', s: '', feat: true, items: ['Everything in Starter', 'Reels every week', 'Carousels', 'Google profile posts', 'Monthly report'] },
+  { n: 'Website Care', p: 'Quote', s: '', items: ['Updates & fixes', 'Hosting help', 'Backups', 'Small changes each month'] },
+];
+---
+<Base title="Packages & Prices" description="Clear prices for UK businesses. Websites and web apps from £300, social media content from £100 a month. Fixed quote before we start.">
+
+  <section class="section bg-sun phero" style="min-height:76svh" data-hero>
+    <div class="wrap hero__grid">
+      <div>
+        <p class="label" data-reveal>Packages</p>
+        <h1 class="h1" data-split>Clear prices. <span class="hl">No surprises.</span></h1>
+        <p class="lead" style="margin-top:22px" data-reveal="0.5">Websites and apps from £300. Social media from £100 a month.</p>
+      </div>
+      <div class="hero__art"><img src="/img/tags.webp" alt="Price tags" width="340" height="340" data-pop="0.2" class="float" style="width:min(64vw,340px)" /></div>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:36px">
+        <div class="toggle" role="tablist" aria-label="Package type">
+          <button class="on" role="tab" aria-selected="true" data-tab="one">One-off</button>
+          <button role="tab" aria-selected="false" data-tab="mon">Monthly</button>
+        </div>
+      </div>
+      {[['one', oneOff], ['mon', monthly]].map(([k, list]) => (
+        <div class="grid-3" data-panel={k} style={k === 'mon' ? 'display:none' : ''}>
+          {list.map((c) => (
+            <div class={`price-card${c.feat ? ' feat' : ''}`} data-tilt>
+              <h3 class="h3">{c.n}</h3>
+              <div class="price">{c.s === 'from' && <small>from </small>}{c.p}{c.s.startsWith('/mo') && <small> a month</small>}</div>
+              <ul>{c.items.map((i) => <li>{i}</li>)}</ul>
+              <a class={`btn ${c.feat ? 'btn-sun' : 'btn-teal'}`} href="/contact" style="justify-self:start">Get started <span class="arr">↗</span></a>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section bg-mint">
+    <div class="wrap grid-2">
+      <div>
+        <p class="label">Always included</p>
+        <h2 class="h2" data-split>The stuff others charge extra for.</h2>
+      </div>
+      <ul class="ticks" data-ticks>
+        <li><span class="tick">✓</span>A fixed quote up front</li>
+        <li><span class="tick">✓</span>Mobile-first design</li>
+        <li><span class="tick">✓</span>Updates on WhatsApp</li>
+        <li><span class="tick">✓</span>You own your files</li>
+        <li><span class="tick">✓</span>Help after launch</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap">
+      <p class="label">Compare</p>
+      <h2 class="h2" data-split style="margin-bottom:32px">Which one fits?</h2>
+      <div class="tbl-wrap" data-reveal>
+        <table class="tbl">
+          <thead><tr><th>You want…</th><th>Best fit</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>To look professional online, fast</td><td>Starter Website</td><td>from £300</td></tr>
+            <tr><td>More leads from Google</td><td>Business Website</td><td>Quote</td></tr>
+            <tr><td>To stay visible every week</td><td>Social Starter</td><td>from £100/mo</td></tr>
+            <tr><td>Less admin, more time</td><td>AI Web App</td><td>from £300</td></tr>
+            <tr><td>A full launch</td><td><a href="/startups" style="text-decoration:underline">Startup Kit</a></td><td>Quote</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Not sure? We’ll point you to the right one." bg="lilac" img="/img/spark-magnify.webp" text="Free advice. No pressure, no hard sell." />
+
+  <script>
+    document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-tab]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+      document.querySelectorAll('[data-panel]').forEach((p) => { p.style.display = p.dataset.panel === b.dataset.tab ? '' : 'none'; });
+    }));
+  </script>
+</Base>

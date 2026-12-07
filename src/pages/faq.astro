@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+const faqs = [
+  ['How much does a website cost?', 'Websites start from £300. Bigger sites with bookings, shops or lots of pages are quoted after a quick chat. You always get a fixed price before we start.'],
+  ['How long does it take?', 'A simple website usually takes 1–2 weeks. Bigger sites and apps take longer. We’ll give you a clear timeline up front.'],
+  ['Do I own my website?', 'Yes. Your website, domain, files and accounts belong to you.'],
+  ['Can you post on social media for me?', 'Yes. Our monthly plans start from £100. We plan, design and post your content, so you don’t have to.'],
+  ['Do you work with businesses outside London?', 'Yes. We work with businesses all over the UK, by phone, video call and WhatsApp.'],
+  ['Can you fix or redesign my current website?', 'Yes. We can refresh what you have or rebuild it properly. We’ll tell you honestly which makes more sense.'],
+  ['Do you help with Google?', 'Yes. We set up and manage Google Business Profiles and build every site with SEO basics in place.'],
+  ['How do I start?', 'Fill in our short form, call 07862 600769 or send us a WhatsApp. We reply within one working day.'],
+];
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base title="FAQ" description="Answers to common questions about BeChosen Studio’s websites, social media content, AI apps, prices and timelines.">
+  <section class="section bg-sky phero" style="min-height:64svh" data-hero>
+    <div class="wrap hero__grid">
+      <div><p class="label" data-reveal>FAQ</p><h1 class="h1" data-split>Good questions. <span class="hl">Straight answers.</span></h1></div>
+      <div class="hero__art"><img src="/img/spark-magnify.webp" alt="" width="300" height="300" data-pop="0.2" class="float" style="width:min(56vw,300px)" /></div>
+    </div>
+  </section>
+  <section class="section bg-cream">
+    <div class="wrap faq" style="max-width:900px" data-reveal-group>
+      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+  <Cta title="Still got a question? Just ask." bg="sun" img="/img/spark-speech.webp" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Base>

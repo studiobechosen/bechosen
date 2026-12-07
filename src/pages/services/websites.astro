@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { projects } from '../../data/site.js';
+const picks = projects.filter((p) => ['vaerlo', 'pereira-rosh', 'a-to-z-roofing'].includes(p.slug));
+---
+<Base title="Website Design" description="Fast, mobile-first websites for UK businesses from £300. Built to bring enquiries, show up on Google and make you look like the obvious choice.">
+
+  <section class="section bg-sky phero" data-hero>
+    <div class="wrap hero__grid">
+      <div>
+        <p class="label" data-reveal>Websites · from £300</p>
+        <h1 class="h1" data-split>Websites that bring <span class="hl">enquiries,</span> not just compliments.</h1>
+        <div class="btn-row" style="margin-top:30px" data-reveal="0.6"><a class="btn btn-teal" href="/contact">Get my website <span class="arr">↗</span></a><a class="btn btn-ghost" href="/work">See examples</a></div>
+      </div>
+      <div class="hero__art">
+        <div class="hero__blob" style="background:var(--white)"></div>
+        <img src="/img/browser.webp" alt="A website on a browser window" width="380" height="380" data-pop="0.2" class="float" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sun">
+    <div class="wrap grid-2">
+      <div>
+        <p class="label">The 5-second test</p>
+        <h2 class="h2" data-split>Visitors decide in 5 seconds.</h2>
+        <p class="lead" style="margin-top:20px" data-reveal>So every page we build answers four questions, fast.</p>
+        <ul class="ticks" style="margin-top:28px" data-ticks>
+          <li><span class="tick">1</span>Who are you?</li>
+          <li><span class="tick">2</span>What do you do?</li>
+          <li><span class="tick">3</span>Why should I pick you?</li>
+          <li><span class="tick">4</span>What do I do next?</li>
+        </ul>
+      </div>
+      <img src="/img/spark-magnify.webp" alt="" width="400" height="400" style="width:min(70vw,380px);justify-self:center" data-pop class="float" />
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap grid-2">
+      <div style="display:flex;justify-content:center;gap:18px;align-items:end" data-reveal>
+        <div class="phone">
+          <span class="phone__notch"></span>
+          <div class="phone__screen">
+            <div style="background:var(--teal);color:var(--cream);padding:46px 16px 20px">
+              <div style="font-family:var(--f-display);font-weight:800;font-size:26px;line-height:.95">Your business, sorted.</div>
+              <div style="margin-top:12px;display:inline-block;background:var(--sun);color:var(--ink);font-size:11px;font-weight:700;padding:8px 12px;border-radius:99px">CALL NOW</div>
+            </div>
+            <div style="padding:12px;display:grid;gap:8px">
+              <i style="height:54px;border-radius:10px;background:var(--mint)"></i>
+              <i style="height:54px;border-radius:10px;background:var(--lilac)"></i>
+              <i style="height:54px;border-radius:10px;background:var(--sky)"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="label">Mobile first</p>
+        <h2 class="h2" data-split>Built for thumbs first.</h2>
+        <p class="lead" style="margin-top:20px" data-reveal>Most of your visitors are on a phone. So we design there first, with big buttons and click-to-call on every page.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-mint">
+    <div class="wrap grid-2">
+      <div>
+        <p class="label">Speed</p>
+        <h2 class="h2" data-split>Fast, so nobody leaves.</h2>
+        <p class="lead" style="margin-top:20px" data-reveal>Slow sites lose customers. We aim for 90+ on Google’s speed test, plus the SEO basics that help you get found.</p>
+      </div>
+      <div class="gauge mx-auto" data-gauge>
+        <svg viewBox="0 0 200 115" aria-hidden="true">
+          <path d="M15,105 A85,85 0 0 1 185,105" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" />
+          <path d="M15,105 A85,85 0 0 1 60,30" fill="none" stroke="#ff7a5c" stroke-width="22" stroke-linecap="round" />
+          <path d="M150,35 A85,85 0 0 1 185,105" fill="none" stroke="#05504c" stroke-width="22" stroke-linecap="round" />
+        </svg>
+        <span class="needle"></span>
+        <div class="gauge__val"><span data-count="95">95</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-lilac">
+    <div class="wrap">
+      <div class="row-between" style="margin-bottom:36px">
+        <div><p class="label">Recent websites</p><h2 class="h2" data-split>Fresh off the desk.</h2></div>
+        <a class="btn btn-ghost" href="/work">All work <span class="arr">↗</span></a>
+      </div>
+      <div class="grid-3" data-reveal-group>{picks.map((p) => <WorkCard p={p} />)}</div>
+    </div>
+  </section>
+
+  <Cta title="Let’s build the site your business deserves." bg="cream" img="/img/spark-rocket.webp" text="Websites from £300. Clear quote before we start." />
+</Base>

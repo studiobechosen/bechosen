@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { projects, industries } from '../../data/site.js';
+const types = ['All', ...new Set(projects.map((p) => p.type))];
+const feat = projects[0];
+---
+<Base title="Our Work" description="Websites, web apps and online shops we’ve built for UK businesses, from estate agents and salons to roofers and perfume brands.">
+
+  <section class="section bg-sky phero" style="min-height:70svh" data-hero>
+    <div class="wrap">
+      <p class="label" data-reveal>Our work</p>
+      <h1 class="h1" data-split style="max-width:12ch">100+ websites. Here are a few <span class="hl">favourites.</span></h1>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="wrap">
+      <div class="chips" role="group" aria-label="Filter projects" style="margin-bottom:36px">
+        {types.map((t, i) => <button class={`pill${i === 0 ? ' is-on' : ''}`} data-filter={t}>{t}</button>)}
+      </div>
+      <div class="grid-3" id="work-grid">
+        {projects.map((p, i) => <div data-type={p.type}><WorkCard p={p} eager={i < 2} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class={`section bg-${feat.colour}`}>
+    <div class="wrap grid-2">
+      <div>
+        <p class="label">Featured</p>
+        <h2 class="h2" data-split>{feat.line}</h2>
+        <p class="lead" style="margin-top:20px" data-reveal>{feat.problem}</p>
+        <a class="btn btn-teal" style="margin-top:28px" href={`/work/${feat.slug}`} data-reveal>See the project <span class="arr">↗</span></a>
+      </div>
+      <div class="browser" data-reveal data-tilt>
+        <div class="browser__bar"><i></i><i></i><i></i><span>vaerlo.co.uk</span></div>
+        <img src={`/work/${feat.slug}.webp`} alt={`${feat.name} website`} width="1200" height="530" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sun" style="padding-left:0;padding-right:0">
+    <div class="wrap" style="padding:0 var(--pad-x)"><p class="label">Industries we know</p></div>
+    <div class="marquee" aria-label={industries.join(', ')}>
+      <div class="marquee__track" aria-hidden="true">
+        {[1, 2].map(() => industries.map((t) => (<><span>{t}</span><img src="/brand/burst-teal.png" alt="" width="64" height="64" /></>)))}
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Your business could be next." bg="mint" img="/img/spark-wave.webp" />
+
+  <script>
+    const items = document.querySelectorAll('#work-grid > [data-type]');
+    document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach((x) => x.classList.remove('is-on'));
+      b.classList.add('is-on');
+      items.forEach((it) => { it.style.display = b.dataset.filter === 'All' || it.dataset.type === b.dataset.filter ? '' : 'none'; });
+    }));
+  </script>
+</Base>

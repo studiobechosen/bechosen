@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+const { title, description, updated = '8 December 2026' } = Astro.props;
+---
+<Base title={title} description={description}>
+  <section class="section bg-mint" style="padding-top:150px;padding-bottom:60px">
+    <div class="wrap"><p class="label">Last updated {updated}</p><h1 class="h1" data-split>{title}</h1></div>
+  </section>
+  <section class="section bg-cream" style="padding-top:60px">
+    <div class="wrap prose"><slot /></div>
+  </section>
+</Base>

@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { services } from '../../data/site.js';
+const pos = [['50%','0%'],['100%','50%'],['50%','100%'],['0%','50%']];
+const finder = [
+  { q: 'Nobody finds me on Google', a: 'websites', t: 'A fast website with local SEO, so you show up when people search.' },
+  { q: 'My Instagram is dead', a: 'social-media', t: 'Monthly reels, posts and carousels that keep you in people’s feeds.' },
+  { q: 'I drown in admin', a: 'web-apps', t: 'A custom AI app or dashboard that does the boring bits for you.' },
+  { q: 'I look like everyone else', a: 'branding', t: 'A logo and brand kit that makes you look like the premium choice.' },
+  { q: 'I’m just starting out', a: 'startups', t: 'Our startup kit: brand, website and socials, ready in weeks.' },
+];
+---
+<Base title="Services" description="Websites from £300, social media content from £100 a month, AI web apps and branding for UK businesses. Everything you need to get chosen, in one place.">
+
+  <section class="section bg-cream phero" data-hero>
+    <div class="wrap hero__grid">
+      <div>
+        <p class="label" data-reveal>Services</p>
+        <h1 class="h1" data-split>Everything your business needs to <span class="hl">get chosen.</span></h1>
+        <p class="lead" style="margin-top:22px" data-reveal="0.5">Pick one, or let them work together.</p>
+      </div>
+      <div class="orbit" data-pop="0.2">
+        <div class="orbit__ring"></div>
+        <div class="orbit__center"><img src="/img/shop.webp" alt="" width="260" height="260" /></div>
+        {services.map((s, i) => (
+          <a class="orbit__item" href={`/services/${s.slug}`} style={`left:${pos[i][0]};top:${pos[i][1]};translate:-50% -50%`}>
+            <img src={s.img} alt="" width="120" height="120" class={i % 2 ? 'float-2' : 'float'} />
+            <span>{s.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sun" id="finder">
+    <div class="wrap">
+      <p class="label">Not sure where to start?</p>
+      <h2 class="h2" data-split>What’s bugging you most?</h2>
+      <div class="chips" style="margin-top:32px" role="group" aria-label="Pick a problem">
+        {finder.map((f, i) => <button class={`pill${i === 0 ? ' is-on' : ''}`} data-finder={i}>{f.q}</button>)}
+      </div>
+      <div class="card" style="margin-top:28px;max-width:640px;display:grid;gap:16px" aria-live="polite">
+        <p class="h3" id="finder-text" style="margin:0">{finder[0].t}</p>
+        <a class="btn btn-teal" id="finder-link" href={`/services/${finder[0].a}`} style="justify-self:start">Show me how <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap">
+      <p class="label">Better together</p>
+      <h2 class="h2" data-split style="max-width:14ch">One plan. Every piece connected.</h2>
+      <div class="grid-4" style="margin-top:40px" data-reveal-group>
+        {services.map((s) => (
+          <a class={`tile bg-${s.colour}`} href={`/services/${s.slug}`} data-tilt>
+            <img src={s.img} alt="" width="96" height="96" loading="lazy" />
+            <h3>{s.name}</h3>
+            <p>{s.line}</p>
+            <p style="opacity:1;font-weight:600">From {s.from} ↗</p>
+          </a>
+        ))}
+      </div>
+      <p class="lead" style="margin-top:32px" data-reveal>Your brand shapes the website. The website catches the people your content brings in. Your app looks after them after that.</p>
+    </div>
+  </section>
+
+  <section class="section bg-mint" style="padding-left:0;padding-right:0">
+    <div class="wrap" style="padding:0 var(--pad-x)"><p class="label">Tools we build with</p></div>
+    <div class="marquee" aria-label="Figma, WordPress, React, Supabase, Vercel, Canva, ChatGPT, Stripe">
+      <div class="marquee__track" aria-hidden="true">
+        {[1, 2].map(() => ['Figma', 'WordPress', 'React', 'Supabase', 'Vercel', 'Canva', 'Stripe', 'AI'].map((t) => (<><span>{t}</span><img src="/brand/burst-teal.png" alt="" width="64" height="64" /></>)))}
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Tell us the goal. We’ll pick the tools." bg="coral" img="/img/spark-speech.webp" />
+
+  <script define:vars={{ finder }}>
+    const text = document.getElementById('finder-text');
+    const link = document.getElementById('finder-link');
+    document.querySelectorAll('[data-finder]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-finder]').forEach((x) => x.classList.remove('is-on'));
+      b.classList.add('is-on');
+      const f = finder[+b.dataset.finder];
+      text.textContent = f.t;
+      link.href = f.a === 'startups' ? '/startups' : '/services/' + f.a;
+    }));
+  </script>
+</Base>

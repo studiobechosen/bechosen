@@ -1,0 +1,17 @@
+---
+const { title = 'Let’s make you the obvious choice.', bg = 'sun', img = '/img/spark-wave.webp', text = 'Tell us what you need. We reply within one working day.' } = Astro.props;
+import { site } from '../data/site.js';
+---
+<section class={`section bg-${bg}`}>
+  <div class="wrap grid-2">
+    <div>
+      <h2 class="h2" data-split>{title}</h2>
+      <p class="lead" style="margin-top:22px" data-reveal>{text}</p>
+      <div class="btn-row" style="margin-top:30px" data-reveal>
+        <a class="btn btn-teal" href="/contact">Start a project <span class="arr">↗</span></a>
+        <a class="btn btn-ghost" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+    <div class="hero__art"><img src={img} alt="" width="460" height="460" loading="lazy" data-pop class="float" /></div>
+  </div>
+</section>

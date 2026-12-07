@@ -1,0 +1,13 @@
+---
+const { p, eager = false } = Astro.props;
+const host = p.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+<a class="work-card" href={`/work/${p.slug}`}>
+  <div class="browser">
+    <div class="browser__bar"><i></i><i></i><i></i><span>{host}</span></div>
+    <img src={`/work/${p.slug}.webp`} alt={`${p.name} website homepage`} width="1200" height="530" loading={eager ? 'eager' : 'lazy'} />
+  </div>
+  <div class="work-card__meta"><span>{p.industry} · {p.place}</span><span>{p.type}</span></div>
+  <h3>{p.name}</h3>
+  <p style="margin:0;opacity:.8">{p.line}</p>
+</a>

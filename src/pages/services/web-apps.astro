@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+const builds = [
+  { n: 'Booking systems', t: 'Customers book and pay. No more DMs.' },
+  { n: 'Dashboards', t: 'Sales, leads and jobs on one screen.' },
+  { n: 'AI chat assistants', t: 'Answer questions and update data by chat.' },
+  { n: 'Client portals', t: 'Clients log in, see progress, upload files.' },
+  { n: 'Quote calculators', t: 'Instant prices that turn visitors into leads.' },
+  { n: 'Stock & invoices', t: 'Track stock, staff hours and invoices.' },
+];
+---
+<Base title="AI Web Apps & Dashboards" description="Custom AI web apps, dashboards and booking systems for UK businesses from £300. Cut admin, save hours every week and run your business from one screen.">
+
+  <section class="section bg-mint phero" data-hero>
+    <div class="wrap hero__grid">
+      <div>
+        <p class="label" data-reveal>AI web apps · from £300</p>
+        <h1 class="h1" data-split>Get your <span class="hl">evenings</span> back.</h1>
+        <p class="lead" style="margin-top:22px" data-reveal="0.5">Custom apps and dashboards that do the admin, so you don’t have to.</p>
+        <div class="btn-row" style="margin-top:30px" data-reveal="0.6"><a class="btn btn-teal" href="/contact">Plan my app <span class="arr">↗</span></a></div>
+      </div>
+      <div class="hero__art">
+        <div class="hero__blob" style="background:var(--white)"></div>
+        <img src="/img/dashboard.webp" alt="A colourful business dashboard" width="380" height="380" data-pop="0.2" class="float" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sun">
+    <div class="wrap grid-2">
+      <div>
+        <p class="label">Quick maths</p>
+        <h2 class="h2" data-split>How much is admin costing you?</h2>
+        <p class="lead" style="margin-top:20px" data-reveal>Move the sliders. Most of this time can be automated.</p>
+      </div>
+      <div class="card form" data-reveal>
+        <div class="field"><label for="hrs">Admin hours a week: <b id="hrs-v">6</b></label><input id="hrs" type="range" min="1" max="30" value="6" style="padding:0;border:0" /></div>
+        <div class="field"><label for="rate">Your time is worth (£/hour): <b id="rate-v">25</b></label><input id="rate" type="range" min="10" max="150" step="5" value="25" style="padding:0;border:0" /></div>
+        <div style="border-top:1.5px solid var(--line);padding-top:18px">
+          <p style="margin:0;font-size:14px;opacity:.7">Time lost each year</p>
+          <p class="h2" style="margin:4px 0 0;color:var(--teal)"><span id="out-h">312</span> hours</p>
+          <p style="margin:6px 0 0;font-size:18px">That’s about <b id="out-p">£7,800</b> of your time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap">
+      <p class="label">What we build</p>
+      <h2 class="h2" data-split style="max-width:14ch">If it’s repetitive, we can build it.</h2>
+      <div class="grid-3" style="margin-top:40px" data-reveal-group>
+        {builds.map((b, i) => (
+          <div class={`tile bg-${['mint','sky','lilac','sun','coral','cream'][i]}`} data-tilt>
+            <span class="num">0{i + 1}</span><h3>{b.n}</h3><p>{b.t}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-lilac">
+    <div class="wrap grid-2">
+      <div>
+        <p class="label">Just ask</p>
+        <h2 class="h2" data-split>Run your business by chat.</h2>
+        <p class="lead" style="margin-top:20px" data-reveal>Type what you need in plain English. Your app does it.</p>
+      </div>
+      <div class="chat" data-reveal-group>
+        <div class="bub me">Raise all winter prices by 10%</div>
+        <div class="bub them">Done ✓ 248 products updated. Want a summary?</div>
+        <div class="bub me">Who hasn’t paid this month?</div>
+        <div class="bub them">3 clients. I’ve drafted friendly reminders for you.</div>
+        <img src="/img/chat.webp" alt="" width="120" height="120" style="width:110px;justify-self:end" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sky">
+    <div class="wrap">
+      <p class="label">How a typical app comes together</p>
+      <h2 class="h2" data-split>From idea to live app.</h2>
+      <div class="grid-4" style="margin-top:40px" data-reveal-group>
+        <div class="tile"><span class="num">1</span><h3>Map it</h3><p>We learn how you work today.</p></div>
+        <div class="tile"><span class="num">2</span><h3>Design it</h3><p>Screens you can click before we code.</p></div>
+        <div class="tile"><span class="num">3</span><h3>Build it</h3><p>Weekly updates. You test as we go.</p></div>
+        <div class="tile"><span class="num">4</span><h3>Launch it</h3><p>Training, support and tweaks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Got a task you hate doing? Let’s kill it." bg="coral" img="/img/spark-rocket.webp" />
+
+  <script>
+    const h = document.getElementById('hrs'), r = document.getElementById('rate');
+    const upd = () => {
+      document.getElementById('hrs-v').textContent = h.value;
+      document.getElementById('rate-v').textContent = r.value;
+      const hrs = h.value * 52;
+      document.getElementById('out-h').textContent = hrs.toLocaleString('en-GB');
+      document.getElementById('out-p').textContent = '£' + (hrs * r.value).toLocaleString('en-GB');
+    };
+    h.addEventListener('input', upd); r.addEventListener('input', upd); upd();
+  </script>
+</Base>

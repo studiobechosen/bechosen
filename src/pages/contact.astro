@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+const svc = ['Website', 'Social media', 'AI web app', 'Branding', 'Startup kit', 'Not sure yet'];
+const budgets = ['Under £500', '£500–£1,000', '£1,000–£3,000', '£3,000+', 'Monthly plan'];
+---
+<Base title="Contact" description="Start a project with BeChosen Studio. Tell us what you need and we’ll reply within one working day. Call 07862 600769 or WhatsApp us.">
+
+  <section class="section bg-mint phero" style="align-items:start" data-hero>
+    <div class="wrap hero__grid" style="align-items:start">
+      <div>
+        <p class="label" data-reveal>Contact</p>
+        <h1 class="h1" data-split>Let’s make you the <span class="hl">obvious choice.</span></h1>
+        <p class="lead" style="margin-top:22px" data-reveal="0.4">Three quick steps. We reply within one working day.</p>
+        <img src="/img/spark-speech.webp" alt="" width="260" height="260" style="width:min(50vw,240px);margin-top:28px" data-pop="0.4" class="float" />
+      </div>
+
+      <form class="card form" id="enquiry" novalidate data-reveal="0.3">
+        <div class="steps-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+        <div class="fstep on" data-step="1">
+          <fieldset class="field">
+            <legend>What do you need?</legend>
+            <div class="chips">{svc.map((s) => <label class="opt"><input type="checkbox" name="services" value={s} /><span>{s}</span></label>)}</div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Rough budget</legend>
+            <div class="chips">{budgets.map((b) => <label class="opt"><input type="radio" name="budget" value={b} /><span>{b}</span></label>)}</div>
+          </fieldset>
+          <button type="button" class="btn btn-teal" data-next style="justify-self:start">Next <span class="arr">→</span></button>
+        </div>
+
+        <div class="fstep" data-step="2">
+          <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" autocomplete="name" required maxlength="120" /></div>
+          <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization" maxlength="160" /></div>
+          <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" /></div>
+          <div class="btn-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-teal" data-next>Next <span class="arr">→</span></button></div>
+        </div>
+
+        <div class="fstep" data-step="3">
+          <div class="field"><label for="f-msg">Tell us a bit more</label><textarea id="f-msg" name="message" maxlength="4000" placeholder="What does your business do, and what would a win look like?"></textarea></div>
+          <input type="text" name="company_site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+          <div class="btn-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="submit" class="btn btn-teal">Send it <span class="arr">↗</span></button></div>
+        </div>
+
+        <p class="form__err" role="alert" id="f-err"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section bg-sun">
+    <div class="wrap">
+      <p class="label">Prefer to talk?</p>
+      <h2 class="h2" data-split style="margin-bottom:36px">Pick whatever’s easiest.</h2>
+      <div class="grid-3" data-reveal-group>
+        <a class="tile" href={site.whatsapp} target="_blank" rel="noopener" data-tilt><span class="num">WhatsApp</span><p>Fastest way to reach us.</p></a>
+        <a class="tile" href={site.phoneHref} data-tilt><span class="num" style="font-size:36px">{site.phone}</span><p>Call us, Monday to Friday.</p></a>
+        <a class="tile" href={`mailto:${site.email}`} data-tilt><span class="num" style="font-size:30px;word-break:break-all">{site.email}</span><p>For briefs and files.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ url: site.supabaseUrl, key: site.supabaseKey }}>
+    const form = document.getElementById('enquiry');
+    const steps = [...form.querySelectorAll('.fstep')];
+    const dots = [...form.querySelectorAll('.steps-dots i')];
+    const err = document.getElementById('f-err');
+    let cur = 0;
+    const F = (n) => form.elements.namedItem(n);
+    const show = (i) => {
+      cur = i;
+      steps.forEach((s, n) => s.classList.toggle('on', n === i));
+      dots.forEach((d, n) => d.classList.toggle('on', n <= i));
+      err.textContent = '';
+      const f = steps[i].querySelector('input:not([type=checkbox]):not([type=radio]), textarea');
+      if (f && i > 0) f.focus({ preventScroll: true });
+    };
+    const valid = () => {
+      if (cur === 1) {
+        const n = F('name').value.trim(), e = F('email').value.trim();
+        if (!n) { err.textContent = 'Please add your name.'; return false; }
+        if (!/^\S+@\S+\.\S+$/.test(e)) { err.textContent = 'Please add a valid email.'; return false; }
+      }
+      return true;
+    };
+    form.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => { if (valid()) show(cur + 1); }));
+    form.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => show(cur - 1)));
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (F('company_site').value) return;
+      cur = 1; if (!valid()) { show(1); valid(); return; } cur = 2;
+      const btn = form.querySelector('[type=submit]');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      const body = {
+        name: F('name').value.trim(),
+        business: F('business').value.trim() || null,
+        email: F('email').value.trim(),
+        phone: F('phone').value.trim() || null,
+        services: [...form.querySelectorAll('[name=services]:checked')].map((x) => x.value),
+        budget: form.querySelector('[name=budget]:checked')?.value || null,
+        message: F('message').value.trim() || null,
+        page: location.pathname,
+      };
+      try {
+        const r = await fetch(url + '/rest/v1/enquiries', {
+          method: 'POST',
+          headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify(body),
+        });
+        if (!r.ok) throw new Error(r.status);
+        location.href = '/thank-you';
+      } catch (e) {
+        err.textContent = 'Sorry, that didn’t send. Please WhatsApp or email us instead.';
+        btn.disabled = false; btn.textContent = 'Send it ↗';
+      }
+    });
+  </script>
+</Base>

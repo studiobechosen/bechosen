@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+const prints = ['Flyers', 'Menus', 'Banners', 'Business cards', 'Packaging', 'Signage', 'Social templates', 'Presentations'];
+---
+<Base title="Graphic Design & Branding" description="Logos, brand kits and graphic design for UK startups and local businesses. Look like the premium choice everywhere your customers see you.">
+
+  <section class="section bg-lilac phero" data-hero>
+    <div class="wrap hero__grid">
+      <div>
+        <p class="label" data-reveal>Graphics & branding</p>
+        <h1 class="h1" data-split>A brand people remember <span class="hl">after one look.</span></h1>
+        <div class="btn-row" style="margin-top:30px" data-reveal="0.6"><a class="btn btn-teal" href="/contact">Build my brand <span class="arr">↗</span></a></div>
+      </div>
+      <div class="hero__art">
+        <div class="hero__blob" style="background:var(--sun)"></div>
+        <img src="/img/pencil-star.webp" alt="A pencil drawing a star" width="380" height="380" data-pop="0.2" class="float" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sun">
+    <div class="wrap grid-2">
+      <img src="/img/brandkit.webp" alt="" width="380" height="380" style="width:min(72vw,380px);justify-self:center" data-pop class="float" />
+      <div>
+        <p class="label">The brand kit</p>
+        <h2 class="h2" data-split>Everything in one box.</h2>
+        <ul class="ticks" style="margin-top:28px" data-ticks>
+          <li><span class="tick">✓</span>Logo in every format</li>
+          <li><span class="tick">✓</span>Colours and fonts</li>
+          <li><span class="tick">✓</span>Social media templates</li>
+          <li><span class="tick">✓</span>A simple brand guide</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap">
+      <p class="label">Everywhere</p>
+      <h2 class="h2" data-split style="max-width:14ch">One look. Every place they see you.</h2>
+      <div class="grid-4" style="margin-top:40px" data-reveal-group>
+        <div class="tile bg-cream" data-tilt>
+          <div style="aspect-ratio:1.7;border-radius:12px;background:var(--teal);display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.15)"><img src="/brand/burst-cream.png" alt="" width="60" height="60" style="width:52px" /></div>
+          <h3>Business cards</h3>
+        </div>
+        <div class="tile bg-cream" data-tilt>
+          <div style="aspect-ratio:1.7;border-radius:12px;background:var(--sun);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px">{[1,2,3,4,5,6].map((i) => <i style={`border-radius:4px;background:${i % 2 ? 'var(--teal)' : 'var(--coral)'}`}></i>)}</div>
+          <h3>Social media</h3>
+        </div>
+        <div class="tile bg-cream" data-tilt>
+          <div style="aspect-ratio:1.7;border-radius:12px;background:var(--ink);display:grid;place-items:center;color:var(--sun);font-family:var(--f-display);font-weight:800;font-size:26px">YOUR NAME</div>
+          <h3>Shop signs</h3>
+        </div>
+        <div class="tile bg-cream" data-tilt>
+          <div style="aspect-ratio:1.7;border-radius:12px;background:var(--coral);display:grid;place-items:center"><div style="width:44%;aspect-ratio:1;border-radius:50%;background:var(--cream);display:grid;place-items:center"><img src="/brand/burst-teal.png" alt="" width="40" height="40" style="width:36px" /></div></div>
+          <h3>Packaging</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-mint">
+    <div class="wrap">
+      <p class="label">Print & digital</p>
+      <h2 class="h2" data-split>Need it designed? Done.</h2>
+      <div class="chips" style="margin-top:32px" data-reveal-group>
+        {prints.map((p) => <span class="pill" style="font-size:17px">{p}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Ready to look like the premium choice?" bg="sky" img="/img/spark-celebrate.webp" text="Tell us about your business. We’ll send a clear quote." />
+</Base>

@@ -1,0 +1,19 @@
+---
+import Legal from '../components/Legal.astro';
+import { site } from '../data/site.js';
+---
+<Legal title="Terms of service" description="The terms that apply when you use the BeChosen Studio website or work with us.">
+  <p>These terms apply to your use of {site.domain} and to projects with BeChosen Studio, unless a written agreement says otherwise.</p>
+  <h2>Quotes and payment</h2>
+  <p>Prices shown as “from” are starting prices. Every project gets a written quote before work starts. We may ask for a deposit before we begin, with the balance due before launch.</p>
+  <h2>Your content</h2>
+  <p>You confirm you have the right to use any text, images or logos you give us.</p>
+  <h2>Ownership</h2>
+  <p>Once paid in full, the final designs and website files made for you belong to you. We may show the finished work in our portfolio unless you ask us not to.</p>
+  <h2>Monthly plans</h2>
+  <p>Monthly services run month to month and can be cancelled with notice before your next billing date.</p>
+  <h2>Liability</h2>
+  <p>We take great care with our work but can’t guarantee specific sales, rankings or results. Our liability is limited to the amount you paid for the service in question.</p>
+  <h2>Contact</h2>
+  <p>Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a> or call {site.phone}.</p>
+</Legal>

@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+---
+<Base title="For Startups" description="Launching a UK business? Get your brand, website and social media sorted in one go, from one studio, at startup-friendly prices.">
+
+  <section class="section bg-coral phero" data-hero>
+    <div class="wrap hero__grid">
+      <div>
+        <p class="label" data-reveal>For startups</p>
+        <h1 class="h1" data-split>Launch like you’ve been around for years.</h1>
+        <p class="lead" style="margin-top:22px" data-reveal="0.5">Brand, website and socials, done together, so day one looks like year five.</p>
+        <div class="btn-row" style="margin-top:30px" data-reveal="0.6"><a class="btn btn-teal" href="/contact">Launch with us <span class="arr">↗</span></a></div>
+      </div>
+      <div class="hero__art">
+        <div class="hero__blob" style="background:var(--sun)"></div>
+        <img src="/img/spark-rocket.webp" alt="Spark riding a rocket" width="380" height="380" data-pop="0.2" class="float" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="wrap grid-2">
+      <div>
+        <p class="label">Your launch checklist</p>
+        <h2 class="h2" data-split>Starting is scary. This part doesn’t have to be.</h2>
+      </div>
+      <ul class="ticks" data-ticks>
+        <li><span class="tick">✓</span>A name people remember</li>
+        <li><span class="tick">✓</span>A logo and brand kit</li>
+        <li><span class="tick">✓</span>A website that takes enquiries</li>
+        <li><span class="tick">✓</span>Instagram, Facebook and Google set up</li>
+        <li><span class="tick">✓</span>Your first month of content</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-sky" data-path>
+    <div class="wrap">
+      <p class="label">Your first 30 days</p>
+      <h2 class="h2" data-split>From idea to open for business.</h2>
+      <div class="path" style="margin-top:20px">
+        <svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path data-path-line d="M8,4 C60,10 90,22 80,38 C70,54 15,52 20,70 C25,88 70,86 88,98" fill="none" stroke="#05504c" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        </svg>
+        <img class="path__walker" src="/img/spark-walk.webp" alt="" width="120" height="120" data-path-walker />
+        <div class="path__stops">
+          <div class="path__stop card" data-path-stop><span class="path__no">1</span><h3 class="h3">Week 1: Brand</h3><p>Logo, colours and the look of your business.</p></div>
+          <div class="path__stop card" data-path-stop><span class="path__no">2</span><h3 class="h3">Weeks 2–3: Website</h3><p>Your site built, tested and live on your domain.</p></div>
+          <div class="path__stop card" data-path-stop><span class="path__no">3</span><h3 class="h3">Week 4: Socials</h3><p>Profiles set up and your first posts ready to go.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sun">
+    <div class="wrap grid-2">
+      <div class="price-card feat" data-tilt data-reveal>
+        <p class="label" style="color:var(--sun);margin:0">The Startup Kit</p>
+        <h3 class="h3">Brand + website + socials</h3>
+        <ul>
+          <li>Logo and brand kit</li>
+          <li>Mobile-first website</li>
+          <li>Social profiles set up</li>
+          <li>Google Business Profile set up</li>
+          <li>First 4 weeks of content</li>
+        </ul>
+        <a class="btn btn-sun" href="/contact" style="justify-self:start">Get a quote <span class="arr">↗</span></a>
+      </div>
+      <div>
+        <p class="label">One kit. One price.</p>
+        <h2 class="h2" data-split>Everything to open the doors.</h2>
+        <p class="lead" style="margin-top:20px" data-reveal>Tell us your budget and we’ll shape the kit around it. No surprise extras.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-mint">
+    <div class="wrap grid-2">
+      <img src="/img/plant.webp" alt="" width="340" height="340" style="width:min(64vw,320px);justify-self:center" data-pop class="float" />
+      <div>
+        <p class="label">After launch</p>
+        <h2 class="h2" data-split>We grow with you.</h2>
+        <p class="lead" style="margin-top:20px" data-reveal>Monthly content, website updates and new features when you’re ready. Same team, no restart.</p>
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Your idea deserves a proper launch." bg="lilac" img="/img/spark-celebrate.webp" />
+</Base>

@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { services, projects } from '../data/site.js';
+const names = projects.map((p) => p.name);
+---
+<Base title="BeChosen Studio | Websites, Social Media & AI Apps for UK Businesses" description="We help UK startups and local businesses get chosen: websites from £300, social media content from £100 a month, AI web apps and branding. 100+ websites built.">
+
+  <!-- 1. HERO -->
+  <section class="section bg-cream hero" data-hero>
+    <div class="wrap hero__grid">
+      <div>
+        <p class="label" data-reveal>Creative studio for UK businesses</p>
+        <h1 class="h1" data-split>Be the business people <span class="hl">choose.</span></h1>
+        <p class="lead" style="margin-top:24px" data-reveal="0.5">Websites, content and apps that turn “just looking” into “let’s book”.</p>
+        <div class="btn-row" style="margin-top:30px" data-reveal="0.65">
+          <a class="btn btn-teal" href="/contact">Start a project <span class="arr">↗</span></a>
+          <a class="btn btn-ghost" href="/work">See our work</a>
+        </div>
+        <div class="hero__note" data-reveal="0.8">
+          <div class="avatars"><span style="background:var(--sun)">★</span><span style="background:var(--mint)">✓</span><span style="background:var(--coral);color:#fff">↗</span></div>
+          <span><b>100+ websites</b> built for UK businesses</span>
+        </div>
+      </div>
+      <div class="hero__art">
+        <div class="hero__blob" data-speed="0.15"></div>
+        <img src="/img/spark-wave.webp" alt="Spark, the BeChosen mascot, waving hello" width="460" height="460" data-pop="0.3" data-watch fetchpriority="high" />
+        <span class="sticker float" style="top:8%;left:0">From £300 ✨</span>
+        <span class="sticker float-2" style="bottom:10%;right:0;background:var(--teal);color:var(--cream)">Reply in 1 day</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THE PROBLEM (pinned words) -->
+  <section class="section bg-lilac words" data-words>
+    <div class="wrap">
+      <p class="label">Sound familiar?</p>
+      <p class="words__text" data-words-text>Great business. Quiet phone. Customers pick whoever looks better online.</p>
+      <div class="words__row">
+        <img src="/img/spark-sad.webp" alt="" width="200" height="200" style="width:clamp(120px,18vw,200px)" data-words-after />
+        <p class="lead" data-words-after>It’s not your fault. It’s fixable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. THE TURN (converge) -->
+  <section class="section bg-teal converge" data-converge>
+    <div class="wrap">
+      <div class="converge__stage">
+        <div class="converge__glow" data-converge-glow></div>
+        <img class="converge__item" src="/img/browser.webp" alt="" width="300" height="300" data-converge-item />
+        <img class="converge__item" src="/img/phone-reel.webp" alt="" width="300" height="300" data-converge-item />
+        <img class="converge__item" src="/img/dashboard.webp" alt="" width="300" height="300" data-converge-item />
+        <img class="converge__item" src="/img/pencil-star.webp" alt="" width="300" height="300" data-converge-item />
+        <div class="phone" data-converge-target style="width:170px">
+          <span class="phone__notch"></span>
+          <div class="phone__screen" style="background:var(--teal);display:grid;place-items:center">
+            <img src="/brand/burst-cream.png" alt="" width="80" height="80" style="width:80px" />
+          </div>
+        </div>
+      </div>
+      <h2 class="h2" style="margin-top:36px" data-converge-text>We fix all of it. <span class="hl">In one place.</span></h2>
+      <p class="lead mx-auto" style="margin-top:16px;opacity:.85" data-converge-text>Website, content, apps and brand. One team, one plan.</p>
+    </div>
+  </section>
+
+  <!-- 4. SERVICES (stacking cards) -->
+  <section class="section bg-cream">
+    <div class="wrap">
+      <div class="row-between" style="margin-bottom:40px">
+        <div><p class="label">What we do</p><h2 class="h2" data-split>Four ways we get you chosen.</h2></div>
+        <a class="btn btn-ghost" href="/services">All services <span class="arr">↗</span></a>
+      </div>
+      <div class="stack-cards">
+        {services.map((s) => (
+          <a class={`svc bg-${s.colour}`} href={`/services/${s.slug}`} data-stack-card>
+            <div class="svc__top"><span>{s.no}</span><span>From {s.from}</span></div>
+            <h3 class="h3">{s.name}</h3>
+            <p class="lead" style="margin:0">{s.line}</p>
+            <img src={s.img} alt="" width="260" height="260" loading="lazy" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SELECTED WORK (horizontal) -->
+  <section class="section bg-sky hscroll" data-hscroll>
+    <div class="wrap" style="width:100%">
+      <div class="row-between" style="margin-bottom:32px">
+        <div><p class="label">Selected work</p><h2 class="h2" data-split>Real businesses. Real results.</h2></div>
+        <a class="btn btn-teal" href="/work">All work <span class="arr">↗</span></a>
+      </div>
+      <div class="hscroll__track" data-hscroll-track>
+        {projects.map((p) => <WorkCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. NUMBERS -->
+  <section class="section bg-sun">
+    <div class="wrap">
+      <p class="label">The short version</p>
+      <h2 class="h2" data-split style="margin-bottom:40px">Small studio. Big track record.</h2>
+      <div class="stats" data-reveal-group>
+        <div class="stat"><b data-count="100" data-suffix="+">100+</b><span>websites built</span></div>
+        <div class="stat"><b data-count="8" data-suffix="+">8+</b><span>years designing</span></div>
+        <div class="stat"><b data-count="300" data-prefix="£">£300</b><span>websites from</span></div>
+        <div class="stat"><b data-count="1">1</b><span>working day to reply</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. HOW IT WORKS (path) -->
+  <section class="section bg-mint" data-path>
+    <div class="wrap">
+      <p class="label">How it works</p>
+      <h2 class="h2" data-split>Tell us. We build. <span class="hl">You get chosen.</span></h2>
+      <div class="path" style="margin-top:20px">
+        <svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path data-path-line d="M8,4 C60,10 90,22 80,38 C70,54 15,52 20,70 C25,88 70,86 88,98" fill="none" stroke="#05504c" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" vector-effect="non-scaling-stroke" />
+        </svg>
+        <img class="path__walker" src="/img/spark-walk.webp" alt="" width="120" height="120" data-path-walker />
+        <div class="path__stops">
+          <div class="path__stop card" data-path-stop><span class="path__no">1</span><h3 class="h3">Tell us</h3><p>A quick call or WhatsApp. You talk, we listen.</p></div>
+          <div class="path__stop card" data-path-stop><span class="path__no">2</span><h3 class="h3">We build</h3><p>Design, words and tech. You see progress every step.</p></div>
+          <div class="path__stop card" data-path-stop><span class="path__no">3</span><h3 class="h3">You get chosen</h3><p>Go live, look the part, and watch enquiries come in.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. TRUSTED BY + PROMISE -->
+  <section class="section bg-white" style="padding-left:0;padding-right:0">
+    <div class="wrap center" style="padding:0 var(--pad-x)">
+      <p class="label">Trusted by businesses like</p>
+    </div>
+    <div class="marquee marquee--slow" aria-label={names.join(', ')}>
+      <div class="marquee__track" aria-hidden="true">
+        {[...names, ...names].map((n) => (<><span>{n}</span><img src="/brand/burst-teal.png" alt="" width="64" height="64" /></>))}
+      </div>
+    </div>
+    <div class="wrap center" style="padding:40px var(--pad-x) 0">
+      <img src="/img/badges.webp" alt="" width="160" height="160" style="width:140px;margin:0 auto 18px" data-pop />
+      <h2 class="h3 mx-auto" style="max-width:20ch" data-split>Our promise: clear prices, honest advice, and work you’re proud to share.</h2>
+    </div>
+  </section>
+
+</Base>

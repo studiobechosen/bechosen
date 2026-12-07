@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { projects } from '../../data/site.js';
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
+}
+const { p, next } = Astro.props;
+const host = p.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+<Base title={`${p.name} – ${p.type} for a ${p.industry.toLowerCase()} business`} description={`${p.line} A ${p.type.toLowerCase()} by BeChosen Studio for ${p.name}, ${p.place}.`}>
+
+  <section class={`section bg-${p.colour} phero`} data-hero>
+    <div class="wrap">
+      <p class="label" data-reveal>{p.industry} · {p.place}</p>
+      <h1 class="h1" data-split style="max-width:13ch">{p.name}</h1>
+      <p class="lead" style="margin-top:22px;max-width:40ch" data-reveal="0.5">{p.line}</p>
+      <div class="chips" style="margin-top:26px" data-reveal="0.6">
+        <span class="pill">{p.type}</span><span class="pill">{p.year}</span>
+        <a class="pill" href={p.url} target="_blank" rel="noopener">Visit {host} ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap">
+      <div class="browser" data-reveal>
+        <div class="browser__bar"><i></i><i></i><i></i><span>{host}</span></div>
+        <img src={`/work/${p.slug}.webp`} alt={`${p.name} homepage`} width="1200" height="530" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="wrap grid-2" style="align-items:start">
+      <div>
+        <p class="label">The challenge</p>
+        <h2 class="h3" data-split>{p.problem}</h2>
+      </div>
+      <div>
+        <p class="label">What we did</p>
+        <ul class="ticks" data-ticks>
+          {p.did.map((d) => <li><span class="tick">✓</span>{d}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sky">
+    <div class="wrap grid-2">
+      <div>
+        <p class="label">Next project</p>
+        <h2 class="h2" data-split>{next.name}</h2>
+      </div>
+      <WorkCard p={next} />
+    </div>
+  </section>
+
+  <Cta title="Want results like this?" bg="sun" img="/img/spark-celebrate.webp" />
+</Base>

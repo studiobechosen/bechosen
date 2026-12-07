@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+const promises = [
+  { n: 'Clear prices', t: 'A fixed quote before we start. No surprise bills.' },
+  { n: 'Fast replies', t: 'We answer within one working day. Usually much sooner.' },
+  { n: 'You own it all', t: 'Your website, files and accounts are yours. Always.' },
+  { n: 'Honest advice', t: 'If you don’t need something, we’ll tell you.' },
+];
+const team = [
+  { r: 'Design', t: 'Websites, brands and graphics', c: 'sun' },
+  { r: 'Development', t: 'Websites, apps and dashboards', c: 'mint' },
+  { r: 'Content', t: 'Reels, posts and carousels', c: 'coral' },
+  { r: 'Growth', t: 'Google profiles and SEO', c: 'sky' },
+];
+---
+<Base title="The Studio" description="BeChosen is a UK-registered creative studio with 8+ years of experience and 100+ websites built. Clear prices, fast replies and honest advice.">
+
+  <section class="section bg-lilac phero" data-hero>
+    <div class="wrap hero__grid">
+      <div>
+        <p class="label" data-reveal>The studio</p>
+        <h1 class="h1" data-split>We treat your business like <span class="hl">it’s ours.</span></h1>
+        <p class="lead" style="margin-top:22px" data-reveal="0.5">A small, focused team. 8+ years. 100+ websites.</p>
+      </div>
+      <div class="hero__art">
+        <div class="hero__blob"></div>
+        <img src="/img/spark-wave.webp" alt="Spark waving" width="380" height="380" data-pop="0.2" data-watch />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sun words" data-words>
+    <div class="wrap">
+      <p class="label">Why we exist</p>
+      <p class="words__text" data-words-text>Good businesses lose to better-looking ones every day. We started BeChosen to change that.</p>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap">
+      <div class="row-between" style="margin-bottom:40px">
+        <div><p class="label">Our promises</p><h2 class="h2" data-split>What you can count on.</h2></div>
+        <img src="/img/badges.webp" alt="" width="140" height="140" style="width:120px" data-pop />
+      </div>
+      <div class="grid-4" data-reveal-group>
+        {promises.map((p, i) => <div class={`tile bg-${['mint','sky','lilac','sun'][i]}`} data-tilt><span class="num">0{i + 1}</span><h3>{p.n}</h3><p>{p.t}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-mint">
+    <div class="wrap grid-2">
+      <div>
+        <p class="label">How we work</p>
+        <h2 class="h2" data-split>Simple. Friendly. On WhatsApp.</h2>
+        <p class="lead" style="margin-top:20px" data-reveal>No jargon, no long meetings. Quick updates, real progress you can see.</p>
+      </div>
+      <div class="chat" data-reveal-group>
+        <div class="bub them">Morning! Your homepage is ready to preview 👀</div>
+        <div class="bub me">Love it. Can we make the button yellow?</div>
+        <div class="bub them">Done. Refresh and have a look ✓</div>
+        <img src="/img/chat.webp" alt="" width="110" height="110" style="width:100px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sky">
+    <div class="wrap">
+      <p class="label">The team</p>
+      <h2 class="h2" data-split style="max-width:14ch">Designers, developers and content makers.</h2>
+      <div class="grid-4" style="margin-top:40px" data-reveal-group>
+        {team.map((m) => (
+          <div class="tile">
+            <div class={`bg-${m.c}`} style="aspect-ratio:1;border-radius:16px;display:grid;place-items:center"><img src="/brand/burst-teal.png" alt="" width="80" height="80" style="width:38%" /></div>
+            <h3>{m.r}</h3><p>{m.t}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Let’s get to know your business." bg="coral" img="/img/spark-speech.webp" />
+</Base>

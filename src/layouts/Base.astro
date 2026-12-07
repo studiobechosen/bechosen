@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../data/site.js';
+interface Props { title: string; description: string; navTone?: 'light' | 'dark'; }
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const fullTitle = title.includes('BeChosen') ? title : `${title} | BeChosen Studio`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: site.name, url: site.url,
+  email: site.email, telephone: '+447862600769', areaServed: 'GB',
+  description: 'Websites, social media content, AI web apps and branding for UK startups and local businesses.',
+  logo: site.url + '/favicon.png', priceRange: '££',
+};
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#05504c" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={site.url + '/og.png'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" as="image" href="/img/spark-wave.webp" fetchpriority="high" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__logo" href="/" aria-label="BeChosen Studio home"><img src="/brand/logo-teal.png" alt="BeChosen Studio" width="1054" height="326" /></a>
+    <nav class="nav__links" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <a class="btn btn-teal nav__cta" href="/contact">Let’s talk <span class="arr">↗</span></a>
+    <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu">
+    <nav aria-label="Mobile">
+      <a class="big" href="/">Home</a>
+      {nav.map((n) => <a class="big" href={n.href}>{n.label}</a>)}
+      <a class="big" href="/contact">Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href={site.phoneHref}>{site.phone}</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="btn btn-sun" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us <span class="arr">↗</span></a>
+    </div>
+  </div>
+
+  <main id="main"><slot /></main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div>
+          <p class="label" style="color:var(--sun)">Ready when you are</p>
+          <h2 class="h2" data-split>Got a business that deserves to be chosen?</h2>
+          <div class="btn-row" style="margin-top:32px">
+            <a class="btn btn-sun" href="/contact">Start a project <span class="arr">↗</span></a>
+            <a class="btn btn-ghost" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp <span class="arr">↗</span></a>
+          </div>
+        </div>
+        <div class="footer__cols">
+          <div><h4>Services</h4>
+            <a href="/services/websites">Websites</a><a href="/services/social-media">Social media</a><a href="/services/web-apps">AI web apps</a><a href="/services/branding">Branding</a><a href="/startups">For startups</a>
+          </div>
+          <div><h4>Studio</h4>
+            <a href="/work">Work</a><a href="/studio">About us</a><a href="/packages">Packages</a><a href="/faq">FAQ</a><a href="/contact">Contact</a>
+          </div>
+          <div><h4>Say hello</h4>
+            <a href={site.phoneHref}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a><span style="display:block;padding:4px 0;opacity:.6">UK-registered studio</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer__mark" data-reveal><img src="/brand/logo-white.png" alt="" width="1054" height="326" loading="lazy" /></div>
+      <div class="footer__base">
+        <span>© {new Date().getFullYear()} BeChosen Studio. All rights reserved.</span>
+        <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cookies">Cookies</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="fab" aria-label="Quick contact">
+    <a class="wa" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+    <a class="talk" href="/contact">Let’s talk ↗</a>
+  </div>
+
+  <script>import '../scripts/motion.js';</script>
+</body>
+</html>
